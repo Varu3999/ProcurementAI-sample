@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valued AI — Procurement Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#f0fdf8', 100: '#ccfbed', 200: '#9af5d6', 300: '#5eeab8', 400: '#2dd49a', 500: '#00C28E', 600: '#009e73', 700: '#007d5c', 800: '#00634a', 900: '#00513d' },
+            navy: { 800: '#1E293B', 900: '#0F172A', 950: '#0A1120' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #1E293B; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 3px; }
+    .tab-active { border-bottom: 2px solid #00C28E; color: #00C28E; }
+    .tab-inactive { border-bottom: 2px solid transparent; color: #94A3B8; }
+    .tab-inactive:hover { color: #CBD5E1; }
+    .stage-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .pipeline-line { height: 2px; flex: 1; }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-200 min-h-screen">
+
+  <!-- APP SHELL -->
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR -->
+    <aside class="w-64 bg-navy-900 border-r border-slate-700/50 flex flex-col">
+      <!-- Logo -->
+      <div class="p-5 border-b border-slate-700/50">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-sm">V</div>
+          <span class="text-lg font-bold text-white">Valued AI</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Coreshell Inc.</p>
+      </div>
+
+      <!-- Nav -->
+      <nav class="flex-1 p-3 space-y-1">
+        <a href="#" onclick="showView('dashboard')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-500/10 text-brand-400 text-sm font-medium">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+          Dashboard
+        </a>
+        <a href="#" onclick="showView('pipeline')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+          Pipeline
+        </a>
+        <a href="#" onclick="showView('orders')" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          Orders
+          <span class="ml-auto bg-slate-700 text-slate-300 text-xs px-2 py-0.5 rounded-full">47</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          Vendors
+          <span class="ml-auto bg-slate-700 text-slate-300 text-xs px-2 py-0.5 rounded-full">12</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          Templates
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-400 hover:bg-slate-800 text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Analytics
+        </a>
+      </nav>
+
+      <!-- Role switcher (for demo) -->
+      <div class="p-3 border-t border-slate-700/50">
+        <p class="text-xs text-slate-500 mb-2 px-3">Demo: Switch Role</p>
+        <select id="roleSwitcher" onchange="switchRole(this.value)" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-slate-300">
+          <option value="sc">SC / Procurement (Prisha)</option>
+          <option value="engineer">Engineer (James)</option>
+          <option value="finance">Finance (Sarah)</option>
+        </select>
+      </div>
+
+      <!-- User -->
+      <div class="p-4 border-t border-slate-700/50">
+        <div class="flex items-center gap-3">
+          <div id="userAvatar" class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center text-white text-sm font-medium">P</div>
+          <div>
+            <p id="userName" class="text-sm font-medium text-white">Prisha Patel</p>
+            <p id="userRole" class="text-xs text-slate-500">Supply Chain</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-auto scrollbar-thin">
+
+      <!-- TOP BAR -->
+      <header class="sticky top-0 z-10 bg-navy-950/80 backdrop-blur-xl border-b border-slate-700/50 px-6 py-3 flex items-center justify-between">
+        <div>
+          <h1 id="pageTitle" class="text-lg font-semibold text-white">Dashboard</h1>
+          <p id="pageSubtitle" class="text-xs text-slate-500">Supply Chain Overview</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="relative p-2 rounded-lg hover:bg-slate-800 text-slate-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+          <button onclick="showNewRequestModal()" class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            New Request
+          </button>
+        </div>
+      </header>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- DASHBOARD VIEW (SC) -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-dashboard" class="p-6 space-y-6">
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-4 gap-4">
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Action Needed</p>
+            <p class="text-3xl font-bold text-red-400 mt-1">4</p>
+            <p class="text-xs text-slate-500 mt-1">2 overdue</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">In Transit</p>
+            <p class="text-3xl font-bold text-brand-400 mt-1">7</p>
+            <p class="text-xs text-slate-500 mt-1">2 at risk</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Active Orders</p>
+            <p class="text-3xl font-bold text-white mt-1">23</p>
+            <p class="text-xs text-slate-500 mt-1">47 total this month</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Spend This Month</p>
+            <p class="text-3xl font-bold text-white mt-1">$67.4K</p>
+            <p class="text-xs text-slate-500 mt-1">$12.1K pending</p>
+          </div>
+        </div>
+
+        <!-- Action Needed -->
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50 flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-red-400 animate-pulse"></span>
+              Action Needed
+            </h2>
+            <span class="text-xs text-slate-500">4 tasks</span>
+          </div>
+          <div class="divide-y divide-slate-700/30">
+            <!-- Task 1 -->
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer" onclick="showView('order-detail')">
+              <div class="w-2 h-2 rounded-full bg-red-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">Review quote from Chen Manufacturing</p>
+                <p class="text-xs text-slate-500">PO-2024-1861 · Custom brackets (50 units) · $3,200</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-red-400 font-medium">Overdue 2d</p>
+                <p class="text-xs text-slate-500">Assigned to you</p>
+              </div>
+            </div>
+            <!-- Task 2 -->
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer">
+              <div class="w-2 h-2 rounded-full bg-red-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">Customs clearance needed — PO-1839</p>
+                <p class="text-xs text-slate-500">Global Fasteners · M8 bolts (10,000) · Shipment from Taiwan</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-red-400 font-medium">Overdue 1d</p>
+                <p class="text-xs text-slate-500">Assigned to you</p>
+              </div>
+            </div>
+            <!-- Task 3 -->
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer">
+              <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">3 new purchase requests to review</p>
+                <p class="text-xs text-slate-500">From: James Chen, Maria Lopez, Alex Wu</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-amber-400 font-medium">Today</p>
+                <p class="text-xs text-slate-500">Assigned to you</p>
+              </div>
+            </div>
+            <!-- Task 4 -->
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer">
+              <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">Follow up — Precision Parts hasn't acknowledged PO</p>
+                <p class="text-xs text-slate-500">PO-2024-1852 · CNC bearings (200) · Sent 3 days ago</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-amber-400 font-medium">3 days</p>
+                <p class="text-xs text-slate-500">Auto follow-up ready</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two column: At Risk + Recent Tracking -->
+        <div class="grid grid-cols-2 gap-4">
+
+          <!-- At Risk -->
+          <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+            <div class="px-5 py-4 border-b border-slate-700/50">
+              <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+                <span class="text-red-400">⚠</span> At Risk
+              </h2>
+            </div>
+            <div class="divide-y divide-slate-700/30">
+              <div class="px-5 py-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-white font-medium">PO-2024-1861</p>
+                  <span class="text-xs bg-red-400/10 text-red-400 px-2 py-0.5 rounded-full">7 days late</span>
+                </div>
+                <p class="text-xs text-slate-500">Chen Manufacturing · Custom brackets</p>
+                <div class="flex items-center gap-4 mt-2 text-xs">
+                  <span class="text-slate-400">Needed: <span class="text-red-400">Feb 28</span></span>
+                  <span class="text-slate-400">ETA: <span class="text-red-400">Mar 5</span></span>
+                  <span class="text-slate-400">Carrier: Ocean — MSC</span>
+                </div>
+              </div>
+              <div class="px-5 py-3">
+                <div class="flex items-center justify-between">
+                  <p class="text-sm text-white font-medium">MKT-2024-044</p>
+                  <span class="text-xs bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded-full">2 days late</span>
+                </div>
+                <p class="text-xs text-slate-500">Amazon · Lab power supplies (3 units)</p>
+                <div class="flex items-center gap-4 mt-2 text-xs">
+                  <span class="text-slate-400">Needed: <span class="text-amber-400">Feb 22</span></span>
+                  <span class="text-slate-400">ETA: <span class="text-amber-400">Feb 24</span></span>
+                  <span class="text-slate-400">Carrier: UPS</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tracking -->
+          <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+            <div class="px-5 py-4 border-b border-slate-700/50 flex items-center justify-between">
+              <h2 class="text-sm font-semibold text-white">Shipment Tracking</h2>
+              <span class="text-xs text-slate-500">7 in transit</span>
+            </div>
+            <div class="divide-y divide-slate-700/30">
+              <div class="px-5 py-2.5 flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm text-white truncate">PO-1839 · Global Fasteners</p>
+                  <p class="text-xs text-slate-500">DHL · Out for delivery</p>
+                </div>
+                <p class="text-xs text-green-400 font-medium">Today</p>
+              </div>
+              <div class="px-5 py-2.5 flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm text-white truncate">PO-1847 · Apex Steel Co.</p>
+                  <p class="text-xs text-slate-500">FedEx Freight · In transit — Memphis</p>
+                </div>
+                <p class="text-xs text-brand-400 font-medium">Feb 22</p>
+              </div>
+              <div class="px-5 py-2.5 flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm text-white truncate">MKT-041 · Amazon</p>
+                  <p class="text-xs text-slate-500">Amazon Logistics · In transit</p>
+                </div>
+                <p class="text-xs text-brand-400 font-medium">Feb 21</p>
+              </div>
+              <div class="px-5 py-2.5 flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-red-400"></div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm text-white truncate">PO-1861 · Chen Manufacturing</p>
+                  <p class="text-xs text-slate-500">Ocean MSC · Delayed — port congestion</p>
+                </div>
+                <p class="text-xs text-red-400 font-medium">Mar 5</p>
+              </div>
+              <div class="px-5 py-2.5 flex items-center gap-3">
+                <div class="w-2 h-2 rounded-full bg-green-400"></div>
+                <div class="flex-1 min-w-0">
+                  <p class="text-sm text-white truncate">PO-1852 · Precision Parts</p>
+                  <p class="text-xs text-slate-500">UPS · Shipped — awaiting pickup</p>
+                </div>
+                <p class="text-xs text-brand-400 font-medium">Feb 23</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50 flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-white">Recent Orders</h2>
+            <div class="flex gap-2">
+              <button class="tab-active text-xs px-3 py-1">All</button>
+              <button class="tab-inactive text-xs px-3 py-1">Vendor</button>
+              <button class="tab-inactive text-xs px-3 py-1">Marketplace</button>
+            </div>
+          </div>
+          <table class="w-full">
+            <thead>
+              <tr class="text-xs text-slate-500 uppercase tracking-wide border-b border-slate-700/30">
+                <th class="px-5 py-3 text-left">Order</th>
+                <th class="px-5 py-3 text-left">Vendor</th>
+                <th class="px-5 py-3 text-left">Items</th>
+                <th class="px-5 py-3 text-left">Stage</th>
+                <th class="px-5 py-3 text-left">Assigned To</th>
+                <th class="px-5 py-3 text-left">Time in Stage</th>
+                <th class="px-5 py-3 text-left">ETA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/20">
+              <tr class="hover:bg-slate-800/30 cursor-pointer" onclick="showView('order-detail')">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-white">PO-1847</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Apex Steel Co.</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Steel rods (500)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">System</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">4d</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-brand-400">Feb 22</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-white">PO-1852</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Precision Parts</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">CNC bearings (200)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-purple-400/10 text-purple-400 px-2 py-1 rounded-full">PO Sent</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Vendor</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-amber-400">3d</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Mar 1</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer" onclick="showView('order-detail')">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-white">PO-1861</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Chen Manufacturing</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Custom brackets (50)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-amber-400/10 text-amber-400 px-2 py-1 rounded-full">Quoting</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-red-400 font-medium">You</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-red-400">2d overdue</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-red-400">Mar 5</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-white">PO-1839</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Global Fasteners</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">M8 bolts (10,000)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">System</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">3d</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-green-400">Today</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-slate-300">MKT-042</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Amazon</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Thermal paste (20 tubes)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-green-400/10 text-green-400 px-2 py-1 rounded-full">Ordered</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">System</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">1d</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-brand-400">Feb 24</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3"><span class="text-sm font-medium text-slate-300">MKT-041</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-300">Amazon</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">Safety goggles (50)</span></td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-1 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">System</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-slate-400">2d</span></td>
+                <td class="px-5 py-3"><span class="text-sm text-brand-400">Feb 21</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- PIPELINE VIEW -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-pipeline" class="p-6 hidden">
+        <div class="flex gap-4 overflow-x-auto pb-4">
+          <!-- REQUEST column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-slate-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">REQUEST</h3>
+              <span class="text-xs text-slate-500 ml-auto">3</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">REQ-088</span>
+                  <span class="text-xs text-slate-500">1h ago</span>
+                </div>
+                <p class="text-sm text-slate-300">Copper wire — 14 AWG (1000ft)</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">James Chen</span>
+                  <span class="text-xs bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">@Prisha</span>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">REQ-089</span>
+                  <span class="text-xs text-slate-500">2h ago</span>
+                </div>
+                <p class="text-sm text-slate-300">Oscilloscope probes (set of 4)</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">Maria Lopez</span>
+                  <span class="text-xs bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">@Prisha</span>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">REQ-090</span>
+                  <span class="text-xs text-slate-500">3h ago</span>
+                </div>
+                <p class="text-sm text-slate-300">Electrode coating material</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">Alex Wu</span>
+                  <span class="text-xs bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">@Prisha</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- QUOTING column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">QUOTING</h3>
+              <span class="text-xs text-slate-500 ml-auto">2</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-red-400/30 p-3 hover:border-red-400/50 cursor-pointer" onclick="showView('order-detail')">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1861</span>
+                  <span class="text-xs text-red-400">2d overdue</span>
+                </div>
+                <p class="text-sm text-slate-300">Custom brackets (50)</p>
+                <p class="text-xs text-slate-500">Chen Manufacturing</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">Quote: $3,200</span>
+                  <span class="text-xs bg-red-400/10 text-red-400 px-1.5 py-0.5 rounded">@You</span>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1865</span>
+                  <span class="text-xs text-slate-500">4h ago</span>
+                </div>
+                <p class="text-sm text-slate-300">Nickel foil sheets (100)</p>
+                <p class="text-xs text-slate-500">MetalTech Supply</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">Waiting for quote</span>
+                  <span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">@Vendor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PO column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-purple-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">PO CREATED</h3>
+              <span class="text-xs text-slate-500 ml-auto">1</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-amber-400/30 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1852</span>
+                  <span class="text-xs text-amber-400">3d no ack</span>
+                </div>
+                <p class="text-sm text-slate-300">CNC bearings (200)</p>
+                <p class="text-xs text-slate-500">Precision Parts Ltd</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">PO: $8,400</span>
+                  <span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">@Vendor</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- INVOICING column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-indigo-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">INVOICING</h3>
+              <span class="text-xs text-slate-500 ml-auto">1</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1855</span>
+                  <span class="text-xs text-slate-500">1d ago</span>
+                </div>
+                <p class="text-sm text-slate-300">Separator films (2000m)</p>
+                <p class="text-xs text-slate-500">Celgard LLC</p>
+                <div class="flex items-center justify-between mt-2">
+                  <span class="text-xs text-slate-500">Invoice: $15,800</span>
+                  <span class="text-xs bg-indigo-400/10 text-indigo-400 px-1.5 py-0.5 rounded">@Finance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SHIPPED column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-blue-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">SHIPPED</h3>
+              <span class="text-xs text-slate-500 ml-auto">4</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1847</span>
+                  <span class="text-xs text-brand-400">Feb 22</span>
+                </div>
+                <p class="text-sm text-slate-300">Steel rods (500)</p>
+                <p class="text-xs text-slate-500">Apex Steel · FedEx</p>
+                <div class="mt-2">
+                  <div class="flex items-center gap-1">
+                    <div class="h-1.5 flex-1 rounded-full bg-brand-500/20"><div class="h-1.5 rounded-full bg-brand-500" style="width: 75%"></div></div>
+                    <span class="text-xs text-slate-500">75%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1839</span>
+                  <span class="text-xs text-green-400">Today</span>
+                </div>
+                <p class="text-sm text-slate-300">M8 bolts (10,000)</p>
+                <p class="text-xs text-slate-500">Global Fasteners · DHL</p>
+                <div class="mt-2">
+                  <div class="flex items-center gap-1">
+                    <div class="h-1.5 flex-1 rounded-full bg-green-500/20"><div class="h-1.5 rounded-full bg-green-500" style="width: 95%"></div></div>
+                    <span class="text-xs text-slate-500">95%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-red-400/30 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1861</span>
+                  <span class="text-xs text-red-400">Mar 5 (late)</span>
+                </div>
+                <p class="text-sm text-slate-300">Custom brackets (50)</p>
+                <p class="text-xs text-slate-500">Chen Mfg · Ocean MSC</p>
+                <div class="mt-2">
+                  <div class="flex items-center gap-1">
+                    <div class="h-1.5 flex-1 rounded-full bg-red-500/20"><div class="h-1.5 rounded-full bg-red-500" style="width: 40%"></div></div>
+                    <span class="text-xs text-red-400">40%</span>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 hover:border-slate-600 cursor-pointer">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-slate-300">MKT-042</span>
+                  <span class="text-xs text-brand-400">Feb 24</span>
+                </div>
+                <p class="text-sm text-slate-300">Thermal paste (20)</p>
+                <p class="text-xs text-slate-500">Amazon · UPS</p>
+                <div class="mt-2">
+                  <div class="flex items-center gap-1">
+                    <div class="h-1.5 flex-1 rounded-full bg-brand-500/20"><div class="h-1.5 rounded-full bg-brand-500" style="width: 30%"></div></div>
+                    <span class="text-xs text-slate-500">30%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- DELIVERED column -->
+          <div class="flex-shrink-0 w-72">
+            <div class="flex items-center gap-2 mb-3 px-1">
+              <div class="w-3 h-3 rounded-full bg-green-400"></div>
+              <h3 class="text-sm font-semibold text-slate-300">DELIVERED</h3>
+              <span class="text-xs text-slate-500 ml-auto">12</span>
+            </div>
+            <div class="space-y-2">
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 opacity-60">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-white">PO-1820</span>
+                  <span class="text-xs text-green-400">Feb 18</span>
+                </div>
+                <p class="text-sm text-slate-300">Aluminum sheets (100)</p>
+                <p class="text-xs text-slate-500">Apex Steel · Confirmed</p>
+              </div>
+              <div class="bg-navy-800 rounded-lg border border-slate-700/50 p-3 opacity-60">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-medium text-slate-300">MKT-039</span>
+                  <span class="text-xs text-green-400">Feb 16</span>
+                </div>
+                <p class="text-sm text-slate-300">Soldering tips (assorted)</p>
+                <p class="text-xs text-slate-500">eBay · Confirmed</p>
+              </div>
+              <p class="text-xs text-slate-500 text-center py-2">+ 10 more</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- ORDER DETAIL VIEW -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-order-detail" class="p-6 hidden">
+        <!-- Back button -->
+        <button onclick="showView('dashboard')" class="text-sm text-slate-400 hover:text-white mb-4 flex items-center gap-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          Back to Dashboard
+        </button>
+
+        <!-- Order Header -->
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-5 mb-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="flex items-center gap-3">
+                <h2 class="text-xl font-bold text-white">PO-2024-1847</h2>
+                <span class="text-xs bg-blue-400/10 text-blue-400 px-2.5 py-1 rounded-full font-medium">Shipped</span>
+                <span class="text-xs bg-green-400/10 text-green-400 px-2.5 py-1 rounded-full font-medium">On Track</span>
+              </div>
+              <p class="text-sm text-slate-400 mt-1">Apex Steel Co. · Steel rods, AISI 1045, 12mm diameter · 500 units</p>
+            </div>
+            <div class="text-right">
+              <p class="text-xs text-slate-500">Requested by</p>
+              <p class="text-sm text-white font-medium">James Chen (Engineer)</p>
+            </div>
+          </div>
+
+          <!-- Pipeline Progress -->
+          <div class="mt-5 flex items-center gap-1">
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-brand-500"></div>
+              <span class="text-xs text-brand-400 font-medium">Request</span>
+              <span class="text-xs text-slate-600 ml-1">Jan 15</span>
+            </div>
+            <div class="pipeline-line bg-brand-500"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-brand-500"></div>
+              <span class="text-xs text-brand-400 font-medium">Quote</span>
+              <span class="text-xs text-slate-600 ml-1">Jan 18</span>
+            </div>
+            <div class="pipeline-line bg-brand-500"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-brand-500"></div>
+              <span class="text-xs text-brand-400 font-medium">PO</span>
+              <span class="text-xs text-slate-600 ml-1">Jan 20</span>
+            </div>
+            <div class="pipeline-line bg-brand-500"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-brand-500"></div>
+              <span class="text-xs text-brand-400 font-medium">Invoice</span>
+              <span class="text-xs text-slate-600 ml-1">Jan 25</span>
+            </div>
+            <div class="pipeline-line bg-brand-500"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-brand-500"></div>
+              <span class="text-xs text-brand-400 font-medium">Payment</span>
+              <span class="text-xs text-slate-600 ml-1">Jan 27</span>
+            </div>
+            <div class="pipeline-line bg-blue-400 animate-pulse"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-blue-400 animate-pulse"></div>
+              <span class="text-xs text-blue-400 font-bold">Shipped</span>
+              <span class="text-xs text-slate-600 ml-1">Feb 18</span>
+            </div>
+            <div class="pipeline-line bg-slate-600"></div>
+            <div class="flex items-center gap-1">
+              <div class="stage-dot bg-slate-600"></div>
+              <span class="text-xs text-slate-500">Delivered</span>
+            </div>
+          </div>
+
+          <!-- Key Dates -->
+          <div class="mt-4 flex gap-6 text-xs">
+            <div><span class="text-slate-500">Needed by:</span> <span class="text-white font-medium">Feb 25</span></div>
+            <div><span class="text-slate-500">Expected:</span> <span class="text-brand-400 font-medium">Feb 22</span></div>
+            <div><span class="text-slate-500">Total:</span> <span class="text-white font-medium">$12,500</span></div>
+            <div><span class="text-slate-500">Assigned to:</span> <span class="text-blue-400 font-medium">System (tracking)</span></div>
+          </div>
+        </div>
+
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-5 gap-4">
+          <!-- LEFT: Timeline / Comms (3 cols) -->
+          <div class="col-span-3 space-y-4">
+            <!-- Communication / Reply Box -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-4">
+              <div class="flex items-center gap-2 mb-3">
+                <h3 class="text-sm font-semibold text-white">Reply to Vendor</h3>
+                <span class="text-xs bg-brand-500/10 text-brand-400 px-2 py-0.5 rounded-full">AI Draft Available</span>
+              </div>
+              <div class="bg-slate-800/50 rounded-lg p-3 border border-slate-600/50">
+                <p class="text-sm text-slate-300 italic">Hi David,<br><br>Thank you for shipping the order. We've received the tracking information and are monitoring the shipment. Could you please confirm the packing list includes all 500 units as specified in PO-2024-1847?<br><br>Best regards,<br>Prisha Patel</p>
+              </div>
+              <div class="flex items-center gap-2 mt-3">
+                <button class="bg-brand-500 hover:bg-brand-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">Send Email</button>
+                <button class="border border-slate-600 text-slate-300 px-4 py-2 rounded-lg text-sm hover:bg-slate-800 transition-colors">Edit Draft</button>
+                <button class="border border-slate-600 text-slate-300 px-4 py-2 rounded-lg text-sm hover:bg-slate-800 transition-colors">Use Template</button>
+              </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+              <div class="px-5 py-4 border-b border-slate-700/50">
+                <h3 class="text-sm font-semibold text-white">Timeline</h3>
+              </div>
+              <div class="divide-y divide-slate-700/20">
+                <!-- Feb 18 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-xs text-amber-400 font-medium">AS</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">Apex Steel Co.</span>
+                        <span class="text-xs text-slate-500">Feb 18, 2:15 PM</span>
+                        <span class="text-xs bg-blue-400/10 text-blue-400 px-1.5 py-0.5 rounded">Shipping Confirmation</span>
+                      </div>
+                      <div class="mt-2 bg-slate-800/50 rounded-lg p-3 border-l-2 border-amber-400/50">
+                        <p class="text-sm text-slate-300">Hi Prisha,<br><br>Your order PO-2024-1847 has been shipped via FedEx Freight.<br>Tracking Number: 1Z999AA10394857623<br>Estimated delivery: February 22, 2026<br><br>Best,<br>David Wong<br>Apex Steel Co.</p>
+                      </div>
+                      <p class="text-xs text-brand-400 mt-2">AI extracted: Carrier = FedEx, Tracking # = 1Z999AA10394857623, ETA = Feb 22</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Feb 15 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-brand-500/10 flex items-center justify-center text-xs text-brand-400 font-medium">PP</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">Prisha Patel (You)</span>
+                        <span class="text-xs text-slate-500">Feb 15, 10:30 AM</span>
+                        <span class="text-xs bg-brand-500/10 text-brand-400 px-1.5 py-0.5 rounded">Sent</span>
+                      </div>
+                      <div class="mt-2 bg-slate-800/50 rounded-lg p-3 border-l-2 border-brand-500/50">
+                        <p class="text-sm text-slate-300">Hi David,<br><br>Payment for INV-88421 ($12,500) has been processed. Please confirm receipt and provide expected shipping date.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Jan 25 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-xs text-amber-400 font-medium">AS</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">Apex Steel Co.</span>
+                        <span class="text-xs text-slate-500">Jan 25, 3:45 PM</span>
+                        <span class="text-xs bg-indigo-400/10 text-indigo-400 px-1.5 py-0.5 rounded">Invoice</span>
+                      </div>
+                      <div class="mt-2 flex items-center gap-3 bg-slate-800/50 rounded-lg p-3 border-l-2 border-indigo-400/50">
+                        <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <div>
+                          <p class="text-sm text-white font-medium">Invoice_88421.pdf</p>
+                          <p class="text-xs text-slate-500">$12,500 · Net 30 · Due Feb 24</p>
+                        </div>
+                        <span class="text-xs bg-green-400/10 text-green-400 px-2 py-0.5 rounded-full ml-auto">Matched to PO</span>
+                      </div>
+                      <p class="text-xs text-brand-400 mt-2">AI parsed: Amount $12,500, Terms Net 30 — auto-assigned to Finance</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Jan 20 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center text-xs text-purple-400 font-medium">SY</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">System</span>
+                        <span class="text-xs text-slate-500">Jan 20, 11:00 AM</span>
+                        <span class="text-xs bg-purple-400/10 text-purple-400 px-1.5 py-0.5 rounded">PO Created</span>
+                      </div>
+                      <div class="mt-2 flex items-center gap-3 bg-slate-800/50 rounded-lg p-3 border-l-2 border-purple-400/50">
+                        <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                        <div>
+                          <p class="text-sm text-white font-medium">PO-2024-1847.pdf</p>
+                          <p class="text-xs text-slate-500">Generated from quote · Sent to vendor · Added to QuickBooks</p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Jan 18 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center text-xs text-amber-400 font-medium">AS</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">Apex Steel Co.</span>
+                        <span class="text-xs text-slate-500">Jan 18, 9:20 AM</span>
+                        <span class="text-xs bg-amber-400/10 text-amber-400 px-1.5 py-0.5 rounded">Quote</span>
+                      </div>
+                      <div class="mt-2 bg-slate-800/50 rounded-lg p-3 border-l-2 border-amber-400/50">
+                        <div class="grid grid-cols-3 gap-4 text-sm">
+                          <div><span class="text-slate-500">Price:</span> <span class="text-white font-medium">$12,500</span></div>
+                          <div><span class="text-slate-500">Lead time:</span> <span class="text-white font-medium">4 weeks</span></div>
+                          <div><span class="text-slate-500">Terms:</span> <span class="text-white font-medium">Net 30</span></div>
+                        </div>
+                      </div>
+                      <p class="text-xs text-brand-400 mt-2">AI parsed quote — auto-assigned to SC for review</p>
+                    </div>
+                  </div>
+                </div>
+                <!-- Jan 15 -->
+                <div class="px-5 py-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-xs text-blue-400 font-medium">JC</div>
+                    <div class="flex-1">
+                      <div class="flex items-center gap-2">
+                        <span class="text-sm font-medium text-white">James Chen</span>
+                        <span class="text-xs text-slate-500">Jan 15, 2:00 PM</span>
+                        <span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">Request</span>
+                      </div>
+                      <p class="text-sm text-slate-300 mt-2">Need 500 units of steel rods (AISI 1045, 12mm diameter) for battery cell assembly line B. Required by Feb 25.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Details & Tracking (2 cols) -->
+          <div class="col-span-2 space-y-4">
+            <!-- Tracking Card -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-5">
+              <h3 class="text-sm font-semibold text-white mb-3">Live Tracking</h3>
+              <div class="flex items-center gap-2 mb-3">
+                <span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded">FedEx Freight</span>
+                <span class="text-xs text-slate-500">1Z999AA10394857623</span>
+              </div>
+              <!-- Tracking steps -->
+              <div class="space-y-3">
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center">
+                    <div class="w-3 h-3 rounded-full bg-brand-500 ring-4 ring-brand-500/20"></div>
+                    <div class="w-0.5 h-8 bg-brand-500"></div>
+                  </div>
+                  <div>
+                    <p class="text-sm text-white font-medium">In transit — Memphis, TN</p>
+                    <p class="text-xs text-slate-500">Feb 20, 2:30 PM</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center">
+                    <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                    <div class="w-0.5 h-8 bg-brand-500"></div>
+                  </div>
+                  <div>
+                    <p class="text-sm text-slate-300">Departed facility — Nashville, TN</p>
+                    <p class="text-xs text-slate-500">Feb 19, 8:15 AM</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center">
+                    <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                    <div class="w-0.5 h-8 bg-brand-500"></div>
+                  </div>
+                  <div>
+                    <p class="text-sm text-slate-300">Picked up — Chicago, IL</p>
+                    <p class="text-xs text-slate-500">Feb 18, 4:00 PM</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3">
+                  <div class="flex flex-col items-center">
+                    <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                  </div>
+                  <div>
+                    <p class="text-sm text-slate-300">Label created</p>
+                    <p class="text-xs text-slate-500">Feb 18, 11:00 AM</p>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 p-3 rounded-lg bg-brand-500/5 border border-brand-500/20">
+                <p class="text-xs text-brand-400 font-medium">Estimated delivery: Feb 22 (3 days before needed)</p>
+              </div>
+            </div>
+
+            <!-- Order Details -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-5">
+              <h3 class="text-sm font-semibold text-white mb-3">Order Details</h3>
+              <dl class="space-y-2 text-sm">
+                <div class="flex justify-between"><dt class="text-slate-500">Vendor</dt><dd class="text-white">Apex Steel Co.</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Contact</dt><dd class="text-white">David Wong</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Item</dt><dd class="text-white">Steel rods, AISI 1045</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Quantity</dt><dd class="text-white">500 units</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Quote</dt><dd class="text-white">$12,500</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">PO Number</dt><dd class="text-white">PO-2024-1847</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Invoice</dt><dd class="text-white">INV-88421</dd></div>
+                <div class="flex justify-between"><dt class="text-slate-500">Payment</dt><dd class="text-green-400">Paid — Jan 27</dd></div>
+              </dl>
+            </div>
+
+            <!-- Documents -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-5">
+              <h3 class="text-sm font-semibold text-white mb-3">Documents</h3>
+              <div class="space-y-2">
+                <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                  <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div><p class="text-sm text-white">Quote_ApexSteel_Jan18.pdf</p><p class="text-xs text-slate-500">Quote · Jan 18</p></div>
+                </div>
+                <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                  <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div><p class="text-sm text-white">PO-2024-1847.pdf</p><p class="text-xs text-slate-500">Purchase Order · Jan 20</p></div>
+                </div>
+                <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-800/50 cursor-pointer">
+                  <svg class="w-5 h-5 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                  <div><p class="text-sm text-white">Invoice_88421.pdf</p><p class="text-xs text-slate-500">Invoice · Jan 25</p></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stage History -->
+            <div class="bg-navy-800 rounded-xl border border-slate-700/50 p-5">
+              <h3 class="text-sm font-semibold text-white mb-3">Stage History</h3>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-slate-300">Request</span>
+                  <span class="text-slate-500">Jan 15</span>
+                  <span class="text-xs text-slate-500 w-20 text-right">1 day</span>
+                </div>
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-slate-300">Quoting</span>
+                  <span class="text-slate-500">Jan 16</span>
+                  <span class="text-xs text-slate-500 w-20 text-right">2 days</span>
+                </div>
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-slate-300">PO Created</span>
+                  <span class="text-slate-500">Jan 20</span>
+                  <span class="text-xs text-slate-500 w-20 text-right">same day</span>
+                </div>
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-slate-300">Invoicing</span>
+                  <span class="text-slate-500">Jan 25</span>
+                  <span class="text-xs text-slate-500 w-20 text-right">2 days</span>
+                </div>
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-slate-300">Payment</span>
+                  <span class="text-slate-500">Jan 27</span>
+                  <span class="text-xs text-slate-500 w-20 text-right">same day</span>
+                </div>
+                <div class="flex items-center justify-between text-sm py-1">
+                  <span class="text-blue-400 font-medium">Shipped</span>
+                  <span class="text-slate-500">Feb 18</span>
+                  <span class="text-xs text-blue-400 w-20 text-right">4 days</span>
+                </div>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-700/30 flex justify-between text-xs">
+                <span class="text-slate-500">Total cycle time</span>
+                <span class="text-white font-medium">38 days (and counting)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- ORDERS LIST VIEW -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-orders" class="p-6 hidden">
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50 flex items-center justify-between">
+            <div class="flex gap-4">
+              <button class="tab-active text-sm px-1 pb-2">All Orders (47)</button>
+              <button class="tab-inactive text-sm px-1 pb-2">Vendor (32)</button>
+              <button class="tab-inactive text-sm px-1 pb-2">Marketplace (15)</button>
+              <button class="tab-inactive text-sm px-1 pb-2">At Risk (2)</button>
+            </div>
+            <input type="text" placeholder="Search orders..." class="bg-slate-800 border border-slate-600 rounded-lg px-3 py-1.5 text-sm text-slate-300 w-64 placeholder:text-slate-500">
+          </div>
+          <table class="w-full">
+            <thead>
+              <tr class="text-xs text-slate-500 uppercase tracking-wide border-b border-slate-700/30">
+                <th class="px-5 py-3 text-left">Order</th>
+                <th class="px-5 py-3 text-left">Type</th>
+                <th class="px-5 py-3 text-left">Vendor</th>
+                <th class="px-5 py-3 text-left">Items</th>
+                <th class="px-5 py-3 text-left">Amount</th>
+                <th class="px-5 py-3 text-left">Stage</th>
+                <th class="px-5 py-3 text-left">Assigned</th>
+                <th class="px-5 py-3 text-left">Time</th>
+                <th class="px-5 py-3 text-left">Needed By</th>
+                <th class="px-5 py-3 text-left">ETA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/20">
+              <tr class="hover:bg-slate-800/30 cursor-pointer" onclick="showView('order-detail')">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1847</td>
+                <td class="px-5 py-3"><span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">Vendor</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Apex Steel</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Steel rods (500)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$12,500</td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">System</td>
+                <td class="px-5 py-3 text-sm text-slate-400">4d</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Feb 25</td>
+                <td class="px-5 py-3 text-sm text-brand-400">Feb 22</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1861</td>
+                <td class="px-5 py-3"><span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">Vendor</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Chen Mfg</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Custom brackets (50)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$3,200</td>
+                <td class="px-5 py-3"><span class="text-xs bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded-full">Quoting</span></td>
+                <td class="px-5 py-3 text-sm text-red-400 font-medium">Prisha</td>
+                <td class="px-5 py-3 text-sm text-red-400">2d late</td>
+                <td class="px-5 py-3 text-sm text-red-400">Feb 28</td>
+                <td class="px-5 py-3 text-sm text-red-400">Mar 5</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1852</td>
+                <td class="px-5 py-3"><span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">Vendor</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Precision Parts</td>
+                <td class="px-5 py-3 text-sm text-slate-400">CNC bearings (200)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$8,400</td>
+                <td class="px-5 py-3"><span class="text-xs bg-purple-400/10 text-purple-400 px-2 py-0.5 rounded-full">PO Sent</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">Vendor</td>
+                <td class="px-5 py-3 text-sm text-amber-400">3d</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Mar 10</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Mar 1</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-slate-300">MKT-042</td>
+                <td class="px-5 py-3"><span class="text-xs bg-brand-500/10 text-brand-400 px-1.5 py-0.5 rounded">Market</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Amazon</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Thermal paste (20)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$89</td>
+                <td class="px-5 py-3"><span class="text-xs bg-green-400/10 text-green-400 px-2 py-0.5 rounded-full">Ordered</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">System</td>
+                <td class="px-5 py-3 text-sm text-slate-400">1d</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Feb 26</td>
+                <td class="px-5 py-3 text-sm text-brand-400">Feb 24</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-slate-300">MKT-044</td>
+                <td class="px-5 py-3"><span class="text-xs bg-brand-500/10 text-brand-400 px-1.5 py-0.5 rounded">Market</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Amazon</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Power supplies (3)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$450</td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">System</td>
+                <td class="px-5 py-3 text-sm text-slate-400">3d</td>
+                <td class="px-5 py-3 text-sm text-amber-400">Feb 22</td>
+                <td class="px-5 py-3 text-sm text-amber-400">Feb 24</td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1839</td>
+                <td class="px-5 py-3"><span class="text-xs bg-slate-600/50 text-slate-400 px-1.5 py-0.5 rounded">Vendor</span></td>
+                <td class="px-5 py-3 text-sm text-slate-300">Global Fasteners</td>
+                <td class="px-5 py-3 text-sm text-slate-400">M8 bolts (10,000)</td>
+                <td class="px-5 py-3 text-sm text-slate-300">$8,100</td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">System</td>
+                <td class="px-5 py-3 text-sm text-slate-400">3d</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Feb 22</td>
+                <td class="px-5 py-3 text-sm text-green-400">Today</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- ENGINEER VIEW -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-engineer" class="p-6 hidden space-y-6">
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">My Active Orders</p>
+            <p class="text-3xl font-bold text-white mt-1">5</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Action Needed</p>
+            <p class="text-3xl font-bold text-amber-400 mt-1">2</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Arriving Soon</p>
+            <p class="text-3xl font-bold text-brand-400 mt-1">2</p>
+          </div>
+        </div>
+
+        <!-- Action needed -->
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50">
+            <h2 class="text-sm font-semibold text-white flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+              Action Needed
+            </h2>
+          </div>
+          <div class="divide-y divide-slate-700/30">
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer">
+              <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">Reply to Apex Steel — asking about surface finish requirements</p>
+                <p class="text-xs text-slate-500">PO-1847 · Steel rods · Vendor question</p>
+              </div>
+              <div class="text-right">
+                <p class="text-xs text-amber-400">3h ago</p>
+                <button class="text-xs text-brand-400 hover:underline">Reply</button>
+              </div>
+            </div>
+            <div class="px-5 py-3 flex items-center gap-4 hover:bg-slate-800/30 cursor-pointer">
+              <div class="w-2 h-2 rounded-full bg-green-400"></div>
+              <div class="flex-1">
+                <p class="text-sm text-white font-medium">Confirm receipt — M8 bolts from Global Fasteners</p>
+                <p class="text-xs text-slate-500">PO-1839 · Delivered yesterday</p>
+              </div>
+              <div class="text-right">
+                <button class="text-xs bg-brand-500 text-white px-3 py-1 rounded-lg hover:bg-brand-600">Confirm</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- My Orders -->
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50">
+            <h2 class="text-sm font-semibold text-white">My Orders</h2>
+          </div>
+          <table class="w-full">
+            <thead>
+              <tr class="text-xs text-slate-500 uppercase tracking-wide border-b border-slate-700/30">
+                <th class="px-5 py-3 text-left">Order</th>
+                <th class="px-5 py-3 text-left">Item</th>
+                <th class="px-5 py-3 text-left">Vendor</th>
+                <th class="px-5 py-3 text-left">Stage</th>
+                <th class="px-5 py-3 text-left">ETA</th>
+                <th class="px-5 py-3 text-left">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/20">
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1847</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Steel rods (500)</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Apex Steel</td>
+                <td class="px-5 py-3"><span class="text-xs bg-blue-400/10 text-blue-400 px-2 py-0.5 rounded-full">Shipped</span></td>
+                <td class="px-5 py-3 text-sm text-brand-400">Feb 22</td>
+                <td class="px-5 py-3"><span class="text-xs text-green-400">On track</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1861</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Custom brackets (50)</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Chen Mfg</td>
+                <td class="px-5 py-3"><span class="text-xs bg-amber-400/10 text-amber-400 px-2 py-0.5 rounded-full">Quoting</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">TBD</td>
+                <td class="px-5 py-3"><span class="text-xs text-amber-400">Waiting on SC</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-slate-300">MKT-042</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Thermal paste (20)</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Amazon</td>
+                <td class="px-5 py-3"><span class="text-xs bg-green-400/10 text-green-400 px-2 py-0.5 rounded-full">Ordered</span></td>
+                <td class="px-5 py-3 text-sm text-brand-400">Feb 24</td>
+                <td class="px-5 py-3"><span class="text-xs text-green-400">On track</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-white">PO-1839</td>
+                <td class="px-5 py-3 text-sm text-slate-300">M8 bolts (10,000)</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Global Fasteners</td>
+                <td class="px-5 py-3"><span class="text-xs bg-green-400/10 text-green-400 px-2 py-0.5 rounded-full">Delivered</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">—</td>
+                <td class="px-5 py-3"><span class="text-xs text-amber-400">Confirm receipt</span></td>
+              </tr>
+              <tr class="hover:bg-slate-800/30 cursor-pointer">
+                <td class="px-5 py-3 text-sm font-medium text-slate-300">REQ-088</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Copper wire (1000ft)</td>
+                <td class="px-5 py-3 text-sm text-slate-400">TBD</td>
+                <td class="px-5 py-3"><span class="text-xs bg-slate-600/50 text-slate-400 px-2 py-0.5 rounded-full">Request</span></td>
+                <td class="px-5 py-3 text-sm text-slate-400">—</td>
+                <td class="px-5 py-3"><span class="text-xs text-slate-400">Pending approval</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ═══════════════════════════════════════ -->
+      <!-- FINANCE VIEW -->
+      <!-- ═══════════════════════════════════════ -->
+      <div id="view-finance" class="p-6 hidden space-y-6">
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Invoices to Approve</p>
+            <p class="text-3xl font-bold text-amber-400 mt-1">3</p>
+            <p class="text-xs text-slate-500 mt-1">$36,500 total</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Paid This Month</p>
+            <p class="text-3xl font-bold text-white mt-1">$55.3K</p>
+            <p class="text-xs text-slate-500 mt-1">18 invoices</p>
+          </div>
+          <div class="bg-navy-800 rounded-xl p-4 border border-slate-700/50">
+            <p class="text-xs text-slate-500 uppercase tracking-wide">Outstanding</p>
+            <p class="text-3xl font-bold text-white mt-1">$12.1K</p>
+            <p class="text-xs text-slate-500 mt-1">3 invoices pending</p>
+          </div>
+        </div>
+
+        <div class="bg-navy-800 rounded-xl border border-slate-700/50">
+          <div class="px-5 py-4 border-b border-slate-700/50">
+            <h2 class="text-sm font-semibold text-white">Invoices Pending Approval</h2>
+          </div>
+          <table class="w-full">
+            <thead>
+              <tr class="text-xs text-slate-500 uppercase tracking-wide border-b border-slate-700/30">
+                <th class="px-5 py-3 text-left">Invoice</th>
+                <th class="px-5 py-3 text-left">Vendor</th>
+                <th class="px-5 py-3 text-left">PO Match</th>
+                <th class="px-5 py-3 text-left">Amount</th>
+                <th class="px-5 py-3 text-left">Due Date</th>
+                <th class="px-5 py-3 text-left">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-700/20">
+              <tr class="hover:bg-slate-800/30">
+                <td class="px-5 py-3 text-sm font-medium text-white">INV-90201</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Celgard LLC</td>
+                <td class="px-5 py-3"><span class="text-xs text-green-400">PO-1855 Matched</span></td>
+                <td class="px-5 py-3 text-sm text-white">$15,800</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Mar 1</td>
+                <td class="px-5 py-3">
+                  <button class="text-xs bg-brand-500 text-white px-3 py-1 rounded-lg hover:bg-brand-600 mr-1">Approve</button>
+                  <button class="text-xs border border-slate-600 text-slate-300 px-3 py-1 rounded-lg hover:bg-slate-800">Review</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="px-5 py-3 text-sm font-medium text-white">INV-90185</td>
+                <td class="px-5 py-3 text-sm text-slate-300">MetalTech Supply</td>
+                <td class="px-5 py-3"><span class="text-xs text-green-400">PO-1843 Matched</span></td>
+                <td class="px-5 py-3 text-sm text-white">$12,600</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Feb 28</td>
+                <td class="px-5 py-3">
+                  <button class="text-xs bg-brand-500 text-white px-3 py-1 rounded-lg hover:bg-brand-600 mr-1">Approve</button>
+                  <button class="text-xs border border-slate-600 text-slate-300 px-3 py-1 rounded-lg hover:bg-slate-800">Review</button>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-800/30">
+                <td class="px-5 py-3 text-sm font-medium text-white">INV-90177</td>
+                <td class="px-5 py-3 text-sm text-slate-300">Global Fasteners</td>
+                <td class="px-5 py-3"><span class="text-xs text-amber-400">PO-1839 Amt mismatch ($8,100 vs $7,900)</span></td>
+                <td class="px-5 py-3 text-sm text-amber-400">$8,100</td>
+                <td class="px-5 py-3 text-sm text-slate-400">Feb 25</td>
+                <td class="px-5 py-3">
+                  <button class="text-xs border border-amber-400 text-amber-400 px-3 py-1 rounded-lg hover:bg-amber-400/10">Review Mismatch</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- NEW REQUEST MODAL -->
+  <div id="newRequestModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-navy-800 rounded-2xl border border-slate-700/50 w-full max-w-lg mx-4 p-6">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="text-lg font-semibold text-white">New Purchase Request</h2>
+        <button onclick="hideNewRequestModal()" class="text-slate-400 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="space-y-4">
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Order Type</label>
+          <div class="flex gap-2">
+            <button class="flex-1 bg-brand-500/10 border border-brand-500 text-brand-400 rounded-lg py-2 text-sm font-medium">Vendor Order</button>
+            <button class="flex-1 bg-slate-800 border border-slate-600 text-slate-400 rounded-lg py-2 text-sm">Marketplace</button>
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">What do you need?</label>
+          <input type="text" placeholder="e.g., Steel rods, AISI 1045, 12mm diameter" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Quantity</label>
+            <input type="text" placeholder="500" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-500">
+          </div>
+          <div>
+            <label class="text-xs text-slate-400 block mb-1">Needed By</label>
+            <input type="date" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white">
+          </div>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Vendor (from approved list)</label>
+          <select class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white">
+            <option>Select vendor...</option>
+            <option>Apex Steel Co.</option>
+            <option>Chen Manufacturing</option>
+            <option>Global Fasteners</option>
+            <option>Precision Parts Ltd</option>
+            <option>Celgard LLC</option>
+            <option>MetalTech Supply</option>
+            <option>— Request new vendor —</option>
+          </select>
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Project / Department</label>
+          <input type="text" placeholder="e.g., Battery cell assembly line B" class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-500">
+        </div>
+        <div>
+          <label class="text-xs text-slate-400 block mb-1">Additional Notes / Specs</label>
+          <textarea rows="2" placeholder="Any specifications, links, or context..." class="w-full bg-slate-800 border border-slate-600 rounded-lg px-3 py-2 text-sm text-white placeholder:text-slate-500 resize-none"></textarea>
+        </div>
+        <div class="flex gap-2 pt-2">
+          <button class="flex-1 bg-brand-500 hover:bg-brand-600 text-white py-2.5 rounded-lg text-sm font-medium transition-colors">Submit Request</button>
+          <button onclick="hideNewRequestModal()" class="border border-slate-600 text-slate-300 px-6 py-2.5 rounded-lg text-sm hover:bg-slate-800 transition-colors">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // View switching
+    function showView(view) {
+      document.querySelectorAll('[id^="view-"]').forEach(el => el.classList.add('hidden'));
+
+      if (view === 'dashboard') {
+        const role = document.getElementById('roleSwitcher').value;
+        if (role === 'engineer') {
+          document.getElementById('view-engineer').classList.remove('hidden');
+          document.getElementById('pageTitle').textContent = 'My Orders';
+          document.getElementById('pageSubtitle').textContent = 'Engineer Dashboard';
+        } else if (role === 'finance') {
+          document.getElementById('view-finance').classList.remove('hidden');
+          document.getElementById('pageTitle').textContent = 'Finance';
+          document.getElementById('pageSubtitle').textContent = 'Invoices & Payments';
+        } else {
+          document.getElementById('view-dashboard').classList.remove('hidden');
+          document.getElementById('pageTitle').textContent = 'Dashboard';
+          document.getElementById('pageSubtitle').textContent = 'Supply Chain Overview';
+        }
+      } else if (view === 'pipeline') {
+        document.getElementById('view-pipeline').classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = 'Pipeline';
+        document.getElementById('pageSubtitle').textContent = 'All orders by stage';
+      } else if (view === 'orders') {
+        document.getElementById('view-orders').classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = 'All Orders';
+        document.getElementById('pageSubtitle').textContent = '47 orders this month';
+      } else if (view === 'order-detail') {
+        document.getElementById('view-order-detail').classList.remove('hidden');
+        document.getElementById('pageTitle').textContent = 'PO-2024-1847';
+        document.getElementById('pageSubtitle').textContent = 'Apex Steel Co. · Steel rods';
+      }
+
+      // Update active nav
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('bg-brand-500/10', 'text-brand-400');
+        el.classList.add('text-slate-400');
+      });
+    }
+
+    function switchRole(role) {
+      if (role === 'engineer') {
+        document.getElementById('userAvatar').textContent = 'J';
+        document.getElementById('userName').textContent = 'James Chen';
+        document.getElementById('userRole').textContent = 'Engineer';
+      } else if (role === 'finance') {
+        document.getElementById('userAvatar').textContent = 'S';
+        document.getElementById('userName').textContent = 'Sarah Kim';
+        document.getElementById('userRole').textContent = 'Finance';
+      } else {
+        document.getElementById('userAvatar').textContent = 'P';
+        document.getElementById('userName').textContent = 'Prisha Patel';
+        document.getElementById('userRole').textContent = 'Supply Chain';
+      }
+      showView('dashboard');
+    }
+
+    function showNewRequestModal() {
+      document.getElementById('newRequestModal').classList.remove('hidden');
+    }
+    function hideNewRequestModal() {
+      document.getElementById('newRequestModal').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
