@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useStore } from "@/lib/store";
@@ -28,22 +28,45 @@ export function Sidebar() {
   );
   const resetToSeed = useStore((s) => s.resetToSeed);
   const user = users[role];
-
   const activeOrderCount = orders.filter(o => o.stage !== "delivered").length;
 
+  const [collapsed, setCollapsed] = useState(true);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1280px)");
+    setCollapsed(!mq.matches);
+    const handler = (e: MediaQueryListEvent) => setCollapsed(!e.matches);
+    mq.addEventListener("change", handler);
+    return () => mq.removeEventListener("change", handler);
+  }, []);
+
   return (
-    <aside className="w-64 bg-white border-r border-slate-200 flex flex-col shrink-0">
-      {/* Logo */}
-      <div className="p-5 border-b border-slate-100">
+    <aside
+      className={`bg-white border-r border-slate-200 flex flex-col shrink-0 transition-all duration-200 ${
+        collapsed ? "w-[68px]" : "w-64"
+      }`}
+    >
+      {/* Logo + toggle */}
+      <div className="p-3 border-b border-slate-100">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-sm">V</div>
-          <span className="text-lg font-bold text-slate-900">Valued AI</span>
+          <button
+            onClick={() => setCollapsed(!collapsed)}
+            className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-sm shrink-0 hover:bg-emerald-600 transition-colors"
+            title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+          >
+            V
+          </button>
+          {!collapsed && (
+            <span className="text-lg font-bold text-slate-900 whitespace-nowrap">Valued AI</span>
+          )}
         </div>
-        <p className="text-xs text-slate-400 mt-1">Coreshell Technologies</p>
+        {!collapsed && (
+          <p className="text-xs text-slate-400 mt-1">Apex Manufacturing</p>
+        )}
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 p-3 space-y-0.5">
+      <nav className="flex-1 p-2 space-y-0.5">
         {nav.map(({ href, label, icon }) => {
           const active = pathname === href || (href !== "/" && pathname.startsWith(href));
           const isNewRequest = href === "/new-request";
@@ -56,7 +79,10 @@ export function Sidebar() {
             <Link
               key={href}
               href={href}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              title={collapsed ? label : undefined}
+              className={`flex items-center gap-3 rounded-lg text-sm font-medium transition-colors ${
+                collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5"
+              } ${
                 isNewRequest
                   ? "bg-emerald-500 text-white hover:bg-emerald-600 mt-2"
                   : active
@@ -64,16 +90,20 @@ export function Sidebar() {
                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
               }`}
             >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={icon} />
               </svg>
-              {label}
-              {badge && (
-                <span className={`ml-auto text-xs px-2 py-0.5 rounded-full ${
-                  active ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-500"
-                }`}>
-                  {badge}
-                </span>
+              {!collapsed && (
+                <>
+                  {label}
+                  {badge && (
+                    <span className={`ml-auto text-xs px-2 py-0.5 rounded-full ${
+                      active ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-500"
+                    }`}>
+                      {badge}
+                    </span>
+                  )}
+                </>
               )}
             </Link>
           );
@@ -81,39 +111,62 @@ export function Sidebar() {
       </nav>
 
       {/* Role switcher */}
-      <div className="p-3 border-t border-slate-100">
-        <p className="text-xs text-slate-400 mb-2 px-3">Demo: Switch View</p>
-        <select
-          value={role}
-          onChange={(e) => setRole(e.target.value as Role)}
-          className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
-        >
-          <option value="sc">SC / Procurement (Prisha)</option>
-          <option value="engineer">Engineer (James)</option>
-          <option value="finance">Finance (Sarah)</option>
-        </select>
-        <button
-          onClick={resetToSeed}
-          className="mt-2 w-full text-xs text-slate-400 hover:text-slate-600 transition-colors py-1"
-        >
-          Reset demo data
-        </button>
-      </div>
+      {!collapsed ? (
+        <div className="p-3 border-t border-slate-100">
+          <p className="text-xs text-slate-400 mb-2 px-3">Demo: Switch View</p>
+          <select
+            value={role}
+            onChange={(e) => setRole(e.target.value as Role)}
+            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+          >
+            <option value="sc">SC / Procurement (Dana)</option>
+            <option value="engineer">Engineer (James)</option>
+            <option value="finance">Finance (Sarah)</option>
+          </select>
+          <button
+            onClick={resetToSeed}
+            className="mt-2 w-full text-xs text-slate-400 hover:text-slate-600 transition-colors py-1"
+          >
+            Reset demo data
+          </button>
+        </div>
+      ) : (
+        <div className="p-2 border-t border-slate-100 flex flex-col items-center gap-1">
+          <button
+            onClick={resetToSeed}
+            title="Reset demo data"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+        </div>
+      )}
 
       {/* User */}
-      <div className="p-4 border-t border-slate-100">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white text-sm font-medium">
+      <div className={`border-t border-slate-100 ${collapsed ? "p-2 flex justify-center" : "p-4"}`}>
+        <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3"}`}>
+          <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white text-sm font-medium shrink-0 relative">
             {user.initials}
+            {collapsed && unreadCount > 0 && (
+              <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-medium">
+                {unreadCount}
+              </span>
+            )}
           </div>
-          <div>
-            <p className="text-sm font-medium text-slate-800">{user.name}</p>
-            <p className="text-xs text-slate-400">{user.role}</p>
-          </div>
-          {unreadCount > 0 && (
-            <span className="ml-auto w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-medium">
-              {unreadCount}
-            </span>
+          {!collapsed && (
+            <>
+              <div>
+                <p className="text-sm font-medium text-slate-800">{user.name}</p>
+                <p className="text-xs text-slate-400">{user.role}</p>
+              </div>
+              {unreadCount > 0 && (
+                <span className="ml-auto w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-medium">
+                  {unreadCount}
+                </span>
+              )}
+            </>
           )}
         </div>
       </div>

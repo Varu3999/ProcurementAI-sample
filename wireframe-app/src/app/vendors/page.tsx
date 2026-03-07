@@ -5,8 +5,18 @@ import { useStore } from "@/lib/store";
 
 export default function VendorsPage() {
   const vendors = useStore((s) => s.vendors);
+  const addVendor = useStore((s) => s.addVendor);
   const orders = useStore((s) => s.orders);
   const [search, setSearch] = useState("");
+  const [showForm, setShowForm] = useState(false);
+
+  // Form state
+  const [formName, setFormName] = useState("");
+  const [formContact, setFormContact] = useState("");
+  const [formEmail, setFormEmail] = useState("");
+  const [formPhone, setFormPhone] = useState("");
+  const [formCategory, setFormCategory] = useState("");
+  const [formAddress, setFormAddress] = useState("");
 
   const filtered = search
     ? vendors.filter(
@@ -17,6 +27,35 @@ export default function VendorsPage() {
           (v.category || "").toLowerCase().includes(search.toLowerCase())
       )
     : vendors;
+
+  const resetForm = () => {
+    setFormName("");
+    setFormContact("");
+    setFormEmail("");
+    setFormPhone("");
+    setFormCategory("");
+    setFormAddress("");
+    setShowForm(false);
+  };
+
+  const handleSubmit = () => {
+    if (!formName || !formContact || !formEmail) return;
+    addVendor({
+      id: `v-${Date.now()}`,
+      name: formName,
+      contact: formContact,
+      email: formEmail,
+      phone: formPhone || undefined,
+      address: formAddress || undefined,
+      category: formCategory || undefined,
+      orders: 0,
+      spent: "$0",
+      spentNum: 0,
+      status: "new",
+      avgLeadTime: "-",
+    });
+    resetForm();
+  };
 
   return (
     <div>
@@ -45,10 +84,97 @@ export default function VendorsPage() {
               className="pl-10 pr-4 py-2 border border-slate-200 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 w-72"
             />
           </div>
-          <button className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+          <button
+            onClick={() => setShowForm(true)}
+            className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+          >
             + Add Vendor
           </button>
         </div>
+
+        {/* Add Vendor Form */}
+        {showForm && (
+          <div className="bg-white rounded-xl border border-emerald-200 shadow-sm p-5 mb-6">
+            <h3 className="font-semibold text-slate-900 mb-4">Add New Vendor</h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Company Name</label>
+                <input
+                  type="text"
+                  value={formName}
+                  onChange={(e) => setFormName(e.target.value)}
+                  placeholder="e.g. McMaster-Carr"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Contact Name</label>
+                <input
+                  type="text"
+                  value={formContact}
+                  onChange={(e) => setFormContact(e.target.value)}
+                  placeholder="e.g. John Smith"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+                <input
+                  type="email"
+                  value={formEmail}
+                  onChange={(e) => setFormEmail(e.target.value)}
+                  placeholder="e.g. sales@vendor.com"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Phone</label>
+                <input
+                  type="text"
+                  value={formPhone}
+                  onChange={(e) => setFormPhone(e.target.value)}
+                  placeholder="e.g. (555) 123-4567"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Category</label>
+                <input
+                  type="text"
+                  value={formCategory}
+                  onChange={(e) => setFormCategory(e.target.value)}
+                  placeholder="e.g. Fasteners & Hardware"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">Address</label>
+                <input
+                  type="text"
+                  value={formAddress}
+                  onChange={(e) => setFormAddress(e.target.value)}
+                  placeholder="e.g. 123 Industrial Pkwy, Cleveland OH"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                />
+              </div>
+            </div>
+            <div className="flex gap-2 justify-end">
+              <button
+                onClick={resetForm}
+                className="px-4 py-2 rounded-lg text-sm font-medium text-slate-500 hover:bg-slate-100 transition-colors"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handleSubmit}
+                disabled={!formName || !formContact || !formEmail}
+                className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+              >
+                Add Vendor
+              </button>
+            </div>
+          </div>
+        )}
 
         <div className="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
           <table className="w-full text-sm">
@@ -60,8 +186,6 @@ export default function VendorsPage() {
                 <th className="text-right px-5 py-3 font-medium text-slate-500">Orders</th>
                 <th className="text-right px-5 py-3 font-medium text-slate-500">Total Spent</th>
                 <th className="text-left px-5 py-3 font-medium text-slate-500">Avg Lead Time</th>
-                <th className="text-left px-5 py-3 font-medium text-slate-500">Rating</th>
-                <th className="text-left px-5 py-3 font-medium text-slate-500">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -90,37 +214,13 @@ export default function VendorsPage() {
                       {vendorOrders.length > 0 ? vendorOrders.length : v.orders}
                     </td>
                     <td className="px-5 py-3 text-right font-medium text-slate-900">{v.spent}</td>
-                    <td className="px-5 py-3 text-slate-600">{v.avgLeadTime || "—"}</td>
-                    <td className="px-5 py-3">
-                      {v.rating ? (
-                        <div className="flex items-center gap-1">
-                          <span className="text-amber-500">★</span>
-                          <span className="text-slate-700 font-medium">{v.rating}</span>
-                          <span className="text-slate-400">/5</span>
-                        </div>
-                      ) : (
-                        <span className="text-slate-400">—</span>
-                      )}
-                    </td>
-                    <td className="px-5 py-3">
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                          v.status === "active"
-                            ? "bg-emerald-50 text-emerald-600"
-                            : v.status === "new"
-                            ? "bg-blue-50 text-blue-600"
-                            : "bg-slate-100 text-slate-500"
-                        }`}
-                      >
-                        {v.status.charAt(0).toUpperCase() + v.status.slice(1)}
-                      </span>
-                    </td>
+                    <td className="px-5 py-3 text-slate-600">{v.avgLeadTime || "-"}</td>
                   </tr>
                 );
               })}
               {filtered.length === 0 && (
                 <tr>
-                  <td colSpan={8} className="px-5 py-12 text-center text-sm text-slate-400">
+                  <td colSpan={6} className="px-5 py-12 text-center text-sm text-slate-400">
                     No vendors found
                   </td>
                 </tr>

@@ -131,7 +131,7 @@ export function SCDashboard() {
                 }`}></div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm text-slate-700 truncate">{o.id} · {o.vendor}</p>
-                  <p className="text-xs text-slate-400">{o.tracking?.carrier || "—"} · {o.tracking?.status || "Pending"}</p>
+                  <p className="text-xs text-slate-400">{o.tracking?.carrier || "-"} · {o.tracking?.status || "Pending"}</p>
                 </div>
                 <p className={`text-xs font-medium shrink-0 ${
                   o.tracking?.health === "danger" ? "text-red-500" :

@@ -211,7 +211,7 @@ export default function AnalyticsPage() {
             </div>
           </div>
 
-          {/* Type Split — Donut style */}
+          {/* Type Split - Donut style */}
           <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
             <h3 className="text-sm font-semibold text-slate-800 mb-4">
               Order Type Split
@@ -456,7 +456,7 @@ export default function AnalyticsPage() {
                     <span className="font-medium text-red-600">
                       {stats.atRiskOrders.length} order{stats.atRiskOrders.length !== 1 ? "s" : ""} at risk
                     </span>{" "}
-                    — consider following up with vendors to prevent delays on{" "}
+                    - consider following up with vendors to prevent delays on{" "}
                     {stats.atRiskOrders.slice(0, 2).map((o) => o.id).join(", ")}
                     {stats.atRiskOrders.length > 2 ? ` and ${stats.atRiskOrders.length - 2} more` : ""}.
                   </p>
@@ -480,7 +480,7 @@ export default function AnalyticsPage() {
                 {stats.marketplaceOrders.length > 0 && (
                   <p>
                     Marketplace orders ({stats.marketplaceOrders.length}) have faster
-                    fulfillment cycles — evaluate shifting more MRO purchases to
+                    fulfillment cycles - evaluate shifting more MRO purchases to
                     marketplace channels.
                   </p>
                 )}
@@ -490,7 +490,7 @@ export default function AnalyticsPage() {
                     <span className="font-medium text-amber-600">
                       {stats.onTimeRate}%
                     </span>{" "}
-                    — below 90% target. Review vendor SLAs and consider
+                    - below 90% target. Review vendor SLAs and consider
                     alternative suppliers.
                   </p>
                 )}

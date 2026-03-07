@@ -47,6 +47,15 @@ interface AppState {
   // Actions – Email
   addEmail: (orderId: string, email: EmailMessage) => void;
 
+  // Actions – Documents
+  addDocument: (orderId: string, doc: { name: string; type: string; date: string; color: string }) => void;
+
+  // Actions – Vendors
+  addVendor: (vendor: Vendor) => void;
+
+  // Actions – Templates
+  addTemplate: (template: EmailTemplate) => void;
+
   // Actions – Search / Filter
   setSearchQuery: (q: string) => void;
   setOrderTypeFilter: (f: "all" | "vendor" | "marketplace") => void;
@@ -76,24 +85,24 @@ function getNextStage(order: Order): Stage | null {
 function getStageAssignment(stage: Stage, orderType: OrderType): { assignedTo: string; assignedRole: string } {
   if (orderType === "vendor") {
     switch (stage) {
-      case "request": return { assignedTo: "Prisha", assignedRole: "sc" };
+      case "request": return { assignedTo: "Dana", assignedRole: "sc" };
       case "quoting": return { assignedTo: "Vendor", assignedRole: "vendor" };
       case "po_created": return { assignedTo: "Vendor", assignedRole: "vendor" };
       case "invoicing": return { assignedTo: "Finance", assignedRole: "finance" };
       case "payment": return { assignedTo: "Finance", assignedRole: "finance" };
       case "shipped": return { assignedTo: "System", assignedRole: "system" };
-      case "delivered": return { assignedTo: "—", assignedRole: "done" };
-      default: return { assignedTo: "Prisha", assignedRole: "sc" };
+      case "delivered": return { assignedTo: "-", assignedRole: "done" };
+      default: return { assignedTo: "Dana", assignedRole: "sc" };
     }
   } else {
     switch (stage) {
-      case "request": return { assignedTo: "Prisha", assignedRole: "sc" };
-      case "approval": return { assignedTo: "Prisha", assignedRole: "sc" };
+      case "request": return { assignedTo: "Dana", assignedRole: "sc" };
+      case "approval": return { assignedTo: "Dana", assignedRole: "sc" };
       case "cart_created": return { assignedTo: "System", assignedRole: "system" };
       case "ordered": return { assignedTo: "System", assignedRole: "system" };
       case "shipped": return { assignedTo: "System", assignedRole: "system" };
-      case "delivered": return { assignedTo: "—", assignedRole: "done" };
-      default: return { assignedTo: "Prisha", assignedRole: "sc" };
+      case "delivered": return { assignedTo: "-", assignedRole: "done" };
+      default: return { assignedTo: "Dana", assignedRole: "sc" };
     }
   }
 }
@@ -195,7 +204,7 @@ export const useStore = create<AppState>()(
           notifications: [
             {
               id: genId("n"),
-              title: `New order created — ${order.id}`,
+              title: `New order created - ${order.id}`,
               body: `${order.items} for ${order.project}`,
               orderId: order.id,
               type: "update",
@@ -264,6 +273,24 @@ export const useStore = create<AppState>()(
               : o
           ),
         })),
+
+      // ── Documents ──
+      addDocument: (orderId, doc) =>
+        set((state) => ({
+          orders: state.orders.map((o) =>
+            o.id === orderId
+              ? { ...o, documents: [...(o.documents || []), doc], updatedAtMs: Date.now() }
+              : o
+          ),
+        })),
+
+      // ── Vendors ──
+      addVendor: (vendor) =>
+        set((state) => ({ vendors: [vendor, ...state.vendors] })),
+
+      // ── Templates ──
+      addTemplate: (template) =>
+        set((state) => ({ templates: [...state.templates, template] })),
 
       // ── Search / Filter ──
       setSearchQuery: (q) => set({ searchQuery: q }),
@@ -377,13 +404,13 @@ export function createOrderFromForm(data: {
     amount: data.budget,
     amountNum: parseFloat(data.budget.replace(/[^0-9.]/g, "")) || 0,
     stage: "request" as Stage,
-    assignedTo: "Prisha",
+    assignedTo: "Dana",
     assignedRole: "sc",
     timeInStage: "Just now",
     overdue: false,
     neededBy: data.neededBy,
     neededByMs: new Date(data.neededBy).getTime() || nowMs + 30 * 24 * 60 * 60 * 1000,
-    eta: "—",
+    eta: "-",
     atRisk: false,
     requestedBy: data.requestedBy,
     requestedByRole: data.requestedByRole,
@@ -398,7 +425,7 @@ export function createOrderFromForm(data: {
         fromRole: data.requestedByRole === "engineer" ? "engineer" : "sc",
         fromInitials: data.requestedBy.split(" ").map(w => w[0]).join(""),
         fromColor: data.requestedByRole === "engineer" ? "bg-blue-100 text-blue-700" : "bg-emerald-100 text-emerald-700",
-        to: "Prisha Patel",
+        to: "Dana Rivera",
         subject: `New request: ${data.items}`,
         body: `New purchase request submitted.\n\nItem: ${data.items}\nQuantity: ${data.quantity}\nBudget: ${data.budget}\nNeeded by: ${data.neededBy}\nProject: ${data.project}${data.notes ? `\n\nNotes: ${data.notes}` : ""}`,
         timestamp: nowStr,
@@ -411,7 +438,7 @@ export function createOrderFromForm(data: {
         stage: "request" as Stage,
         enteredAt: nowStr,
         enteredAtMs: nowMs,
-        assignedTo: "Prisha",
+        assignedTo: "Dana",
       },
     ],
     documents: [],

@@ -7,12 +7,13 @@ import { users } from "@/lib/types";
 import type { OrderType, CartItem } from "@/lib/types";
 
 const projects = [
-  "Battery cell assembly line B",
+  "Production Line A",
   "Assembly station upgrade",
-  "Cell housing prototype",
-  "Electrode production",
+  "CNC maintenance",
+  "Packaging line",
   "Lab equipment refresh",
   "Quality testing station",
+  "Warehouse ops",
   "Other",
 ];
 
@@ -108,8 +109,8 @@ export default function NewRequestPage() {
                 }`}>
                   <input type="radio" name="type" checked={type === "vendor"} onChange={() => setType("vendor")} className="accent-emerald-500" />
                   <div>
-                    <p className="text-sm font-medium text-slate-900">Vendor PO</p>
-                    <p className="text-xs text-slate-500">Custom parts from vendor</p>
+                    <p className="text-sm font-medium text-slate-900">Vendor RFQ</p>
+                    <p className="text-xs text-slate-500">Request quote from a vendor</p>
                   </div>
                 </label>
                 <label className={`flex-1 flex items-center gap-3 p-3 border rounded-lg cursor-pointer transition-colors ${
@@ -130,13 +131,13 @@ export default function NewRequestPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">Item Description</label>
                   <input type="text" value={items} onChange={(e) => setItems(e.target.value)}
-                    placeholder="e.g. NMC 811 Cathode Powder — Battery Grade"
+                    placeholder="e.g. M8 × 25mm Hex Bolts, Stainless Steel"
                     className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400" />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">Technical Specs (optional)</label>
                   <textarea value={specs} onChange={(e) => setSpecs(e.target.value)} rows={2}
-                    placeholder="e.g. Particle size D50: 10-12μm, Ni:Mn:Co ratio 8:1:1"
+                    placeholder="e.g. Grade A2-70, DIN 933, zinc-plated"
                     className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 resize-none" />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -170,7 +171,7 @@ export default function NewRequestPage() {
                 <div>
                   <label className="block text-sm font-medium text-slate-700 mb-1.5">Item Description</label>
                   <input type="text" value={items} onChange={(e) => setItems(e.target.value)}
-                    placeholder="e.g. Lab supplies for electrode testing"
+                    placeholder="e.g. Shop supplies for assembly line B"
                     className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400" />
                 </div>
                 <div className="border border-slate-200 rounded-xl p-4 bg-slate-50/50">

@@ -279,7 +279,7 @@ export const stageColors: Record<string, string> = {
 };
 
 export const users: Record<Role, User> = {
-  sc: { name: "Prisha Patel", initials: "P", role: "Supply Chain", email: "prisha@coreshell.com" },
-  engineer: { name: "James Chen", initials: "J", role: "Engineer", email: "james@coreshell.com" },
-  finance: { name: "Sarah Kim", initials: "S", role: "Finance", email: "sarah@coreshell.com" },
+  sc: { name: "Dana Rivera", initials: "D", role: "Supply Chain", email: "dana@apexmfg.com" },
+  engineer: { name: "James Chen", initials: "J", role: "Engineer", email: "james@apexmfg.com" },
+  finance: { name: "Sarah Kim", initials: "S", role: "Finance", email: "sarah@apexmfg.com" },
 };

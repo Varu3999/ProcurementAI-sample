@@ -10,6 +10,8 @@ import {
   marketplaceStages,
 } from "@/lib/types";
 import type { Stage, EmailMessage } from "@/lib/types";
+import { generateAndDownloadPDF } from "@/lib/generate-pdf";
+import { FinalizeQuoteModal } from "@/components/FinalizeQuoteModal";
 
 function classificationBadge(c?: string) {
   const map: Record<string, { label: string; color: string }> = {
@@ -45,6 +47,10 @@ export default function OrderDetailPage({
   const order = useMemo(() => orders.find((o) => o.id === id), [orders, id]);
   const advanceStage = useStore((s) => s.advanceStage);
   const addEmail = useStore((s) => s.addEmail);
+  const addDocument = useStore((s) => s.addDocument);
+
+  // Finalize Quote modal state
+  const [showFinalizeModal, setShowFinalizeModal] = useState(false);
 
   // AI Draft state
   const [draft, setDraft] = useState("");
@@ -56,13 +62,13 @@ export default function OrderDetailPage({
     if (!order) return;
     let text = "";
     if (order.stage === "quoting") {
-      text = `Hi ${order.vendorContact || "there"},\n\nThank you for your quote on ${order.items}. The pricing looks reasonable. Could you confirm the lead time and whether you can meet our needed-by date of ${order.neededBy}?\n\nWe'd like to proceed quickly on this.\n\nBest regards,\nPrisha Patel\nCoreshell Technologies`;
+      text = `Hi ${order.vendorContact || "there"},\n\nThank you for your quote on ${order.items}. The pricing looks reasonable. Could you confirm the lead time and whether you can meet our needed-by date of ${order.neededBy}?\n\nWe'd like to proceed quickly on this.\n\nBest regards,\nDana Rivera\nApex Manufacturing`;
     } else if (order.stage === "shipped") {
-      text = `Hi ${order.vendorContact || "there"},\n\nThank you for the shipping confirmation. We're tracking the shipment and everything looks on schedule.\n\nCould you please confirm the packing list includes all ${order.quantity} as specified in ${order.id}?\n\nBest regards,\nPrisha Patel\nCoreshell Technologies`;
+      text = `Hi ${order.vendorContact || "there"},\n\nThank you for the shipping confirmation. We're tracking the shipment and everything looks on schedule.\n\nCould you please confirm the packing list includes all ${order.quantity} as specified in ${order.id}?\n\nBest regards,\nDana Rivera\nApex Manufacturing`;
     } else if (order.stage === "invoicing") {
-      text = `Hi ${order.vendorContact || "there"},\n\nWe've received the invoice for ${order.id}. Our finance team will review and process payment per the agreed terms.\n\nPlease allow 2-3 business days for processing.\n\nBest regards,\nPrisha Patel\nCoreshell Technologies`;
+      text = `Hi ${order.vendorContact || "there"},\n\nWe've received the invoice for ${order.id}. Our finance team will review and process payment per the agreed terms.\n\nPlease allow 2-3 business days for processing.\n\nBest regards,\nDana Rivera\nApex Manufacturing`;
     } else {
-      text = `Hi ${order.vendorContact || "there"},\n\nThank you for the update on ${order.id}. I've noted the information and will follow up if we have any questions.\n\nBest regards,\nPrisha Patel\nCoreshell Technologies`;
+      text = `Hi ${order.vendorContact || "there"},\n\nThank you for the update on ${order.id}. I've noted the information and will follow up if we have any questions.\n\nBest regards,\nDana Rivera\nApex Manufacturing`;
     }
     setFullDraft(text);
     setDraft("");
@@ -107,18 +113,28 @@ export default function OrderDetailPage({
 
   const handleAdvance = () => advanceStage(order.id);
 
+  const handleFinalizeConfirm = (
+    email: EmailMessage,
+    document: { name: string; type: string; date: string; color: string }
+  ) => {
+    addEmail(order.id, email);
+    addDocument(order.id, document);
+    advanceStage(order.id);
+    setTimeout(() => setShowFinalizeModal(false), 2000);
+  };
+
   const handleSendEmail = () => {
     if (!draft.trim()) return;
     const now = new Date();
     const email: EmailMessage = {
       id: `email-${Date.now()}`,
       orderId: order.id,
-      from: "Prisha Patel",
+      from: "Dana Rivera",
       fromRole: "sc",
-      fromInitials: "P",
+      fromInitials: "D",
       fromColor: "bg-emerald-100 text-emerald-700",
       to: order.vendorContact || order.vendor,
-      subject: `Re: ${order.id} — ${order.items}`,
+      subject: `Re: ${order.id} - ${order.items}`,
       body: draft,
       timestamp: now.toLocaleDateString("en-US", { month: "short", day: "numeric" }),
       timestampMs: now.getTime(),
@@ -153,7 +169,7 @@ export default function OrderDetailPage({
                 <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${
                   order.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-600"
                 }`}>
-                  {order.type === "vendor" ? "Vendor PO" : "Marketplace"}
+                  {order.type === "vendor" ? "Vendor RFQ" : "Marketplace"}
                 </span>
                 {order.atRisk && (
                   <span className="text-xs bg-red-50 text-red-600 px-2.5 py-1 rounded-full font-medium">At Risk</span>
@@ -203,14 +219,24 @@ export default function OrderDetailPage({
               <div><span className="text-slate-400">Total: </span><span className="text-slate-700 font-medium">{order.amount}</span></div>
               <div><span className="text-slate-400">Assigned to: </span><span className="text-blue-600 font-medium">{order.assignedTo}</span></div>
             </div>
-            {!isLastStage && (
-              <button onClick={handleAdvance} className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
-                Advance to {nextStageLabel}
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            )}
+            <div className="flex items-center gap-2">
+              {order.stage === "quoting" && order.type === "vendor" && (
+                <button onClick={() => setShowFinalizeModal(true)} className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Finalize Quote &amp; Create PO
+                </button>
+              )}
+              {order.stage !== "quoting" && !isLastStage && (
+                <button onClick={handleAdvance} className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
+                  Advance to {nextStageLabel}
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
@@ -377,7 +403,7 @@ export default function OrderDetailPage({
               <h3 className="text-sm font-semibold text-slate-800 mb-3">Order Details</h3>
               <dl className="space-y-2.5 text-sm">
                 {([
-                  ["Type", order.type === "vendor" ? "Vendor PO" : "Marketplace"],
+                  ["Type", order.type === "vendor" ? "Vendor RFQ" : "Marketplace"],
                   ["Vendor", order.vendor],
                   order.vendorContact ? ["Contact", order.vendorContact] : null,
                   ["Item", order.items],
@@ -403,14 +429,21 @@ export default function OrderDetailPage({
                 <h3 className="text-sm font-semibold text-slate-800 mb-3">Documents</h3>
                 <div className="space-y-1">
                   {order.documents.map((doc) => (
-                    <div key={doc.name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors">
+                    <div
+                      key={doc.name}
+                      onClick={() => generateAndDownloadPDF(doc, order)}
+                      className="flex items-center gap-3 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition-colors group"
+                    >
                       <svg className={`w-5 h-5 ${doc.color}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                       </svg>
-                      <div>
+                      <div className="flex-1 min-w-0">
                         <p className="text-sm text-slate-700">{doc.name}</p>
                         <p className="text-xs text-slate-400">{doc.type} · {doc.date}</p>
                       </div>
+                      <svg className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                      </svg>
                     </div>
                   ))}
                 </div>
@@ -446,6 +479,15 @@ export default function OrderDetailPage({
           </div>
         </div>
       </div>
+
+      {/* Finalize Quote Modal */}
+      {showFinalizeModal && (
+        <FinalizeQuoteModal
+          order={order}
+          onConfirm={handleFinalizeConfirm}
+          onCancel={() => setShowFinalizeModal(false)}
+        />
+      )}
     </>
   );
 }
