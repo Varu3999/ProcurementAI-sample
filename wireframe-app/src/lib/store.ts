@@ -52,6 +52,7 @@ interface AppState {
 
   // Actions – Vendors
   addVendor: (vendor: Vendor) => void;
+  updateVendor: (vendorId: string, updates: Partial<Vendor>) => void;
 
   // Actions – Templates
   addTemplate: (template: EmailTemplate) => void;
@@ -287,6 +288,12 @@ export const useStore = create<AppState>()(
       // ── Vendors ──
       addVendor: (vendor) =>
         set((state) => ({ vendors: [vendor, ...state.vendors] })),
+      updateVendor: (vendorId, updates) =>
+        set((state) => ({
+          vendors: state.vendors.map((v) =>
+            v.id === vendorId ? { ...v, ...updates } : v
+          ),
+        })),
 
       // ── Templates ──
       addTemplate: (template) =>

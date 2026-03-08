@@ -195,6 +195,7 @@ export default function VendorsPage() {
                   <tr
                     key={v.id}
                     className="border-b border-slate-50 hover:bg-slate-50/50 transition-colors cursor-pointer"
+                    onClick={() => (window.location.href = `/vendors/${v.id}`)}
                   >
                     <td className="px-5 py-3">
                       <div>

@@ -206,6 +206,30 @@ export interface Notification {
 
 // ── Vendors ─────────────────────────────────────────────────────────────────
 
+export interface BillingAddress {
+  street: string;
+  city: string;
+  state: string;
+  zip: string;
+  country: string;
+}
+
+export interface VendorContact {
+  name: string;
+  role: string;
+  email: string;
+  phone?: string;
+}
+
+export interface VendorDocument {
+  id: string;
+  name: string;
+  type: "nda" | "contract" | "w9" | "insurance" | "other";
+  uploadedAt: string;
+  uploadedAtMs: number;
+  size: string;
+}
+
 export interface Vendor {
   id: string;
   name: string;
@@ -220,6 +244,13 @@ export interface Vendor {
   status: "active" | "inactive" | "new";
   avgLeadTime?: string;
   rating?: number;
+  billingAddress?: BillingAddress;
+  taxId?: string;
+  contacts?: VendorContact[];
+  documents?: VendorDocument[];
+  notes?: string;
+  website?: string;
+  paymentTerms?: string;
 }
 
 // ── Templates ───────────────────────────────────────────────────────────────

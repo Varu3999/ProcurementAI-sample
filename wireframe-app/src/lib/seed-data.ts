@@ -11,12 +11,105 @@ const eid = () => `email-${emailIdCounter++}`;
 // ── Vendor Seed Data ────────────────────────────────────────────────────────
 
 export const seedVendors: Vendor[] = [
-  { id: "v1", name: "Fastenal", contact: "Tom Bradley", email: "t.bradley@fastenal.com", phone: "+1-507-454-5374", category: "Fasteners & Hardware", orders: 18, spent: "$34,200", spentNum: 34200, status: "active", avgLeadTime: "1 week", rating: 5 },
-  { id: "v2", name: "Parker Hannifin", contact: "Rachel Adams", email: "r.adams@parker.com", phone: "+1-216-896-3000", category: "Hydraulics & Pneumatics", orders: 9, spent: "$87,600", spentNum: 87600, status: "active", avgLeadTime: "3 weeks", rating: 4 },
-  { id: "v3", name: "Misumi USA", contact: "Kevin Tanaka", email: "k.tanaka@misumi.com", phone: "+1-800-681-7475", category: "Precision Components", orders: 12, spent: "$52,300", spentNum: 52300, status: "active", avgLeadTime: "2 weeks", rating: 5 },
-  { id: "v4", name: "Grainger", contact: "Lisa Monroe", email: "l.monroe@grainger.com", phone: "+1-800-472-4643", category: "MRO Supplies", orders: 25, spent: "$41,900", spentNum: 41900, status: "active", avgLeadTime: "3 days", rating: 4 },
-  { id: "v5", name: "Allied Machine & Tool", contact: "Steve Kowalski", email: "s.kowalski@alliedmachine.com", phone: "+1-330-343-4283", category: "Cutting Tools", orders: 6, spent: "$28,700", spentNum: 28700, status: "active", avgLeadTime: "2 weeks", rating: 4 },
-  { id: "v6", name: "Rexroth (Bosch)", contact: "Hans Weber", email: "h.weber@boschrexroth.com", phone: "+49-9352-18-0", category: "Linear Motion & Drives", orders: 4, spent: "$115,800", spentNum: 115800, status: "active", avgLeadTime: "5 weeks", rating: 5 },
+  {
+    id: "v1", name: "Fastenal", contact: "Tom Bradley", email: "t.bradley@fastenal.com", phone: "+1-507-454-5374",
+    address: "2001 Theurer Blvd, Winona, MN 55987", category: "Fasteners & Hardware",
+    orders: 18, spent: "$34,200", spentNum: 34200, status: "active", avgLeadTime: "1 week", rating: 5,
+    billingAddress: { street: "2001 Theurer Blvd", city: "Winona", state: "MN", zip: "55987", country: "United States" },
+    taxId: "41-0948415",
+    website: "https://www.fastenal.com",
+    paymentTerms: "Net 30",
+    notes: "Preferred fastener supplier. Volume discount negotiated for orders > $500. Free freight on qualifying orders.",
+    contacts: [
+      { name: "Tom Bradley", role: "Account Manager", email: "t.bradley@fastenal.com", phone: "+1-507-454-5374" },
+      { name: "Jessica Miller", role: "Billing / AR", email: "j.miller@fastenal.com", phone: "+1-507-454-5400" },
+    ],
+    documents: [
+      { id: "doc-v1-1", name: "Fastenal_NDA_2025.pdf", type: "nda", uploadedAt: "Jan 10, 2025", uploadedAtMs: 1736524800000, size: "1.2 MB" },
+      { id: "doc-v1-2", name: "Fastenal_W9_2025.pdf", type: "w9", uploadedAt: "Jan 10, 2025", uploadedAtMs: 1736524800000, size: "340 KB" },
+      { id: "doc-v1-3", name: "Fastenal_MSA_2024.pdf", type: "contract", uploadedAt: "Nov 15, 2024", uploadedAtMs: 1731628800000, size: "4.8 MB" },
+    ],
+  },
+  {
+    id: "v2", name: "Parker Hannifin", contact: "Rachel Adams", email: "r.adams@parker.com", phone: "+1-216-896-3000",
+    address: "6035 Parkland Blvd, Cleveland, OH 44124", category: "Hydraulics & Pneumatics",
+    orders: 9, spent: "$87,600", spentNum: 87600, status: "active", avgLeadTime: "3 weeks", rating: 4,
+    billingAddress: { street: "6035 Parkland Blvd", city: "Cleveland", state: "OH", zip: "44124", country: "United States" },
+    taxId: "34-0451060",
+    website: "https://www.parker.com",
+    paymentTerms: "Net 30",
+    notes: "Primary hydraulics vendor. Lead times can extend during Q4 due to high demand. Require PO for all orders.",
+    contacts: [
+      { name: "Rachel Adams", role: "Sales Representative", email: "r.adams@parker.com", phone: "+1-216-896-3000" },
+      { name: "David Chen", role: "Finance / AP", email: "d.chen@parker.com", phone: "+1-216-896-3100" },
+    ],
+    documents: [
+      { id: "doc-v2-1", name: "Parker_NDA_2024.pdf", type: "nda", uploadedAt: "Mar 5, 2024", uploadedAtMs: 1709596800000, size: "980 KB" },
+      { id: "doc-v2-2", name: "Parker_Distribution_Agreement.pdf", type: "contract", uploadedAt: "Mar 5, 2024", uploadedAtMs: 1709596800000, size: "3.2 MB" },
+    ],
+  },
+  {
+    id: "v3", name: "Misumi USA", contact: "Kevin Tanaka", email: "k.tanaka@misumi.com", phone: "+1-800-681-7475",
+    address: "1717 Penny Ln, Schaumburg, IL 60173", category: "Precision Components",
+    orders: 12, spent: "$52,300", spentNum: 52300, status: "active", avgLeadTime: "2 weeks", rating: 5,
+    billingAddress: { street: "1717 Penny Ln", city: "Schaumburg", state: "IL", zip: "60173", country: "United States" },
+    taxId: "36-4112940",
+    website: "https://us.misumi-ec.com",
+    paymentTerms: "Net 30",
+    notes: "Excellent for custom linear guides and precision parts. Online configurator reduces lead time. RMA process is straightforward.",
+    contacts: [
+      { name: "Kevin Tanaka", role: "Account Manager", email: "k.tanaka@misumi.com", phone: "+1-800-681-7475" },
+      { name: "Amy Nakamura", role: "Technical Support", email: "a.nakamura@misumi.com", phone: "+1-800-681-7476" },
+      { name: "Robert Liu", role: "Billing", email: "r.liu@misumi.com" },
+    ],
+    documents: [
+      { id: "doc-v3-1", name: "Misumi_MSA_2025.pdf", type: "contract", uploadedAt: "Jan 15, 2025", uploadedAtMs: 1736956800000, size: "2.1 MB" },
+      { id: "doc-v3-2", name: "Misumi_W9_2025.pdf", type: "w9", uploadedAt: "Jan 15, 2025", uploadedAtMs: 1736956800000, size: "290 KB" },
+    ],
+  },
+  {
+    id: "v4", name: "Grainger", contact: "Lisa Monroe", email: "l.monroe@grainger.com", phone: "+1-800-472-4643",
+    address: "100 Grainger Pkwy, Lake Forest, IL 60045", category: "MRO Supplies",
+    orders: 25, spent: "$41,900", spentNum: 41900, status: "active", avgLeadTime: "3 days", rating: 4,
+    billingAddress: { street: "100 Grainger Pkwy", city: "Lake Forest", state: "IL", zip: "60045", country: "United States" },
+    taxId: "36-1150280",
+    website: "https://www.grainger.com",
+    paymentTerms: "Net 30",
+    notes: "Go-to MRO supplier. Same-day shipping on most items. Dedicated account rep. Annual spend review in Q1.",
+    contacts: [
+      { name: "Lisa Monroe", role: "Account Manager", email: "l.monroe@grainger.com", phone: "+1-800-472-4643" },
+      { name: "Mike Patterson", role: "Billing / AR", email: "m.patterson@grainger.com", phone: "+1-800-472-4650" },
+      { name: "Karen O'Brien", role: "Technical Support", email: "k.obrien@grainger.com", phone: "+1-800-472-4660" },
+    ],
+    documents: [
+      { id: "doc-v4-1", name: "Grainger_NDA_2024.pdf", type: "nda", uploadedAt: "Jun 1, 2024", uploadedAtMs: 1717200000000, size: "1.1 MB" },
+      { id: "doc-v4-2", name: "Grainger_Master_Agreement_2024.pdf", type: "contract", uploadedAt: "Jun 1, 2024", uploadedAtMs: 1717200000000, size: "5.6 MB" },
+      { id: "doc-v4-3", name: "Grainger_Insurance_Cert.pdf", type: "insurance", uploadedAt: "Jun 1, 2024", uploadedAtMs: 1717200000000, size: "780 KB" },
+    ],
+  },
+  {
+    id: "v5", name: "Allied Machine & Tool", contact: "Steve Kowalski", email: "s.kowalski@alliedmachine.com", phone: "+1-330-343-4283",
+    category: "Cutting Tools",
+    orders: 6, spent: "$28,700", spentNum: 28700, status: "active", avgLeadTime: "2 weeks", rating: 4,
+  },
+  {
+    id: "v6", name: "Rexroth (Bosch)", contact: "Hans Weber", email: "h.weber@boschrexroth.com", phone: "+49-9352-18-0",
+    address: "Bgm.-Dr.-Nebel-Str. 2, 97816 Lohr am Main, Germany", category: "Linear Motion & Drives",
+    orders: 4, spent: "$115,800", spentNum: 115800, status: "active", avgLeadTime: "5 weeks", rating: 5,
+    billingAddress: { street: "Bgm.-Dr.-Nebel-Str. 2", city: "Lohr am Main", state: "Bavaria", zip: "97816", country: "Germany" },
+    taxId: "DE 811 125 848",
+    website: "https://www.boschrexroth.com",
+    paymentTerms: "Net 45",
+    notes: "European vendor — longer lead times due to international shipping. High-precision linear motion systems. Customs clearance handled by their logistics partner.",
+    contacts: [
+      { name: "Hans Weber", role: "Sales Engineer", email: "h.weber@boschrexroth.com", phone: "+49-9352-18-0" },
+      { name: "Claudia Müller", role: "Logistics Coordinator", email: "c.mueller@boschrexroth.com", phone: "+49-9352-18-200" },
+    ],
+    documents: [
+      { id: "doc-v6-1", name: "Rexroth_NDA_2024.pdf", type: "nda", uploadedAt: "Apr 20, 2024", uploadedAtMs: 1713571200000, size: "1.5 MB" },
+      { id: "doc-v6-2", name: "Rexroth_Framework_Agreement.pdf", type: "contract", uploadedAt: "Apr 20, 2024", uploadedAtMs: 1713571200000, size: "6.2 MB" },
+    ],
+  },
 ];
 
 // ── Email Threads per Order ─────────────────────────────────────────────────
