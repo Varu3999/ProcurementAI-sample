@@ -42,22 +42,22 @@ export function Sidebar() {
 
   return (
     <aside
-      className={`bg-white border-r border-slate-200 flex flex-col shrink-0 transition-all duration-200 ${
+      className={`bg-slate-900 flex flex-col shrink-0 transition-all duration-200 ${
         collapsed ? "w-[68px]" : "w-64"
       }`}
     >
       {/* Logo + toggle */}
-      <div className="p-3 border-b border-slate-100">
+      <div className="p-3 border-b border-slate-700/50">
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="w-8 h-8 rounded-lg bg-blue-800 flex items-center justify-center text-white font-bold text-sm shrink-0 hover:bg-blue-900 transition-colors"
+            className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm shrink-0 hover:bg-blue-500 transition-colors"
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             V
           </button>
           {!collapsed && (
-            <span className="text-lg font-bold text-slate-900 whitespace-nowrap">Valued AI</span>
+            <span className="text-lg font-bold text-white whitespace-nowrap">Valued AI</span>
           )}
         </div>
         {!collapsed && (
@@ -84,10 +84,10 @@ export function Sidebar() {
                 collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5"
               } ${
                 isNewRequest
-                  ? "bg-blue-800 text-white hover:bg-blue-900 mt-2"
+                  ? "bg-blue-600 text-white hover:bg-blue-500 mt-2"
                   : active
-                    ? "bg-blue-50 text-blue-900"
-                    : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
+                    ? "bg-slate-800 text-white"
+                    : "text-slate-400 hover:bg-slate-800 hover:text-slate-200"
               }`}
             >
               <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -98,7 +98,7 @@ export function Sidebar() {
                   {label}
                   {badge && (
                     <span className={`ml-auto text-xs px-2 py-0.5 rounded-full ${
-                      active ? "bg-blue-100 text-blue-900" : "bg-slate-100 text-slate-500"
+                      active ? "bg-slate-700 text-slate-200" : "bg-slate-800 text-slate-400"
                     }`}>
                       {badge}
                     </span>
@@ -112,12 +112,12 @@ export function Sidebar() {
 
       {/* Role switcher */}
       {!collapsed ? (
-        <div className="p-3 border-t border-slate-100">
-          <p className="text-xs text-slate-400 mb-2 px-3">Demo: Switch View</p>
+        <div className="p-3 border-t border-slate-700/50">
+          <p className="text-xs text-slate-500 mb-2 px-3">Demo: Switch View</p>
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as Role)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+            className="w-full bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           >
             <option value="sc">SC / Procurement (Dana)</option>
             <option value="engineer">Engineer (James)</option>
@@ -125,17 +125,17 @@ export function Sidebar() {
           </select>
           <button
             onClick={resetToSeed}
-            className="mt-2 w-full text-xs text-slate-400 hover:text-slate-600 transition-colors py-1"
+            className="mt-2 w-full text-xs text-slate-500 hover:text-slate-300 transition-colors py-1"
           >
             Reset demo data
           </button>
         </div>
       ) : (
-        <div className="p-2 border-t border-slate-100 flex flex-col items-center gap-1">
+        <div className="p-2 border-t border-slate-700/50 flex flex-col items-center gap-1">
           <button
             onClick={resetToSeed}
             title="Reset demo data"
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-slate-300 transition-colors"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -145,9 +145,9 @@ export function Sidebar() {
       )}
 
       {/* User */}
-      <div className={`border-t border-slate-100 ${collapsed ? "p-2 flex justify-center" : "p-4"}`}>
+      <div className={`border-t border-slate-700/50 ${collapsed ? "p-2 flex justify-center" : "p-4"}`}>
         <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3"}`}>
-          <div className="w-8 h-8 rounded-full bg-blue-800 flex items-center justify-center text-white text-sm font-medium shrink-0 relative">
+          <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-medium shrink-0 relative">
             {user.initials}
             {collapsed && unreadCount > 0 && (
               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-medium">
@@ -158,8 +158,8 @@ export function Sidebar() {
           {!collapsed && (
             <>
               <div>
-                <p className="text-sm font-medium text-slate-800">{user.name}</p>
-                <p className="text-xs text-slate-400">{user.role}</p>
+                <p className="text-sm font-medium text-slate-200">{user.name}</p>
+                <p className="text-xs text-slate-500">{user.role}</p>
               </div>
               {unreadCount > 0 && (
                 <span className="ml-auto w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center font-medium">
