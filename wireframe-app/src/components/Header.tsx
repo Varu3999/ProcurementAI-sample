@@ -35,7 +35,7 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
     task: "text-amber-500",
     update: "text-blue-500",
     message: "text-purple-500",
-    ai: "text-emerald-500",
+    ai: "text-blue-800",
   };
 
   return (
@@ -69,7 +69,7 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
                 {unreadCount > 0 && (
                   <button
                     onClick={markAllNotificationsRead}
-                    className="text-xs text-emerald-600 hover:text-emerald-700 font-medium"
+                    className="text-xs text-blue-900 hover:text-blue-900 font-medium"
                   >
                     Mark all read
                   </button>
@@ -85,13 +85,13 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
                       setShowNotifications(false);
                     }}
                     className={`block px-4 py-3 hover:bg-slate-50 transition-colors ${
-                      !n.read ? "bg-emerald-50/30" : ""
+                      !n.read ? "bg-blue-50/30" : ""
                     }`}
                   >
                     <div className="flex items-start gap-3">
                       <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${
                         n.type === "alert" ? "bg-red-400" :
-                        n.type === "ai" ? "bg-emerald-400" :
+                        n.type === "ai" ? "bg-blue-500" :
                         n.type === "task" ? "bg-amber-400" :
                         n.type === "message" ? "bg-purple-400" :
                         "bg-blue-400"
@@ -104,7 +104,7 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
                         <p className="text-xs text-slate-300 mt-1">{n.timestamp}</p>
                       </div>
                       {!n.read && (
-                        <div className="w-2 h-2 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
+                        <div className="w-2 h-2 rounded-full bg-blue-800 mt-1.5 shrink-0" />
                       )}
                     </div>
                   </Link>
@@ -119,7 +119,7 @@ export function Header({ title, subtitle }: { title: string; subtitle: string })
           )}
         </div>
 
-        <Link href="/new-request" className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors shadow-sm">
+        <Link href="/new-request" className="bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 transition-colors shadow-sm">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
           </svg>

@@ -81,7 +81,7 @@ export default function OrdersPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search orders..."
-              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-600 w-64 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+              className="bg-slate-50 border border-slate-200 rounded-lg px-3 py-1.5 text-sm text-slate-600 w-64 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
             />
           </div>
           <div className="overflow-x-auto">
@@ -110,7 +110,7 @@ export default function OrdersPage() {
                     <td className="px-5 py-3 text-sm font-medium text-slate-800">{o.id}</td>
                     <td className="px-5 py-3">
                       <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${
-                        o.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-600"
+                        o.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-blue-50 text-blue-900"
                       }`}>
                         {o.type === "vendor" ? "Vendor" : "Market"}
                       </span>
@@ -133,7 +133,7 @@ export default function OrdersPage() {
                       {o.neededBy}
                     </td>
                     <td className={`px-5 py-3 text-sm ${
-                      o.atRisk ? "text-red-500" : o.eta === "Today" ? "text-emerald-600 font-medium" : "text-emerald-500"
+                      o.atRisk ? "text-red-500" : o.eta === "Today" ? "text-blue-900 font-medium" : "text-blue-800"
                     }`}>
                       {o.eta}
                     </td>

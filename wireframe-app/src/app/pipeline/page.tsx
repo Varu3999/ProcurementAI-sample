@@ -13,7 +13,7 @@ const vendorDotColors: Record<string, string> = {
   invoicing: "bg-indigo-400",
   payment: "bg-cyan-400",
   shipped: "bg-blue-400",
-  delivered: "bg-emerald-400",
+  delivered: "bg-blue-500",
 };
 
 const marketplaceDotColors: Record<string, string> = {
@@ -22,7 +22,7 @@ const marketplaceDotColors: Record<string, string> = {
   cart_created: "bg-purple-400",
   ordered: "bg-cyan-400",
   shipped: "bg-blue-400",
-  delivered: "bg-emerald-400",
+  delivered: "bg-blue-500",
 };
 
 export default function PipelinePage() {
@@ -95,7 +95,7 @@ export default function PipelinePage() {
                               : o.atRisk
                               ? "text-red-500"
                               : o.eta === "Today"
-                              ? "text-emerald-600 font-medium"
+                              ? "text-blue-900 font-medium"
                               : "text-slate-400"
                           }`}
                         >
@@ -116,7 +116,7 @@ export default function PipelinePage() {
                           <div className="h-1.5 flex-1 rounded-full bg-slate-100">
                             <div
                               className={`h-1.5 rounded-full ${
-                                o.atRisk ? "bg-red-400" : "bg-emerald-400"
+                                o.atRisk ? "bg-red-400" : "bg-blue-500"
                               }`}
                               style={{ width: `${o.tracking.progress}%` }}
                             ></div>
@@ -146,7 +146,7 @@ export default function PipelinePage() {
 
                       {stage === "delivered" && (
                         <div className="mt-1">
-                          <span className="text-xs text-emerald-500">Confirmed</span>
+                          <span className="text-xs text-blue-800">Confirmed</span>
                         </div>
                       )}
 

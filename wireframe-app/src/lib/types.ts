@@ -303,7 +303,7 @@ export const stageColors: Record<string, string> = {
   invoicing: "bg-indigo-50 text-indigo-600",
   payment: "bg-cyan-50 text-cyan-600",
   shipped: "bg-blue-50 text-blue-600",
-  delivered: "bg-emerald-50 text-emerald-600",
+  delivered: "bg-blue-50 text-blue-900",
   approval: "bg-amber-50 text-amber-600",
   cart_created: "bg-purple-50 text-purple-600",
   ordered: "bg-cyan-50 text-cyan-600",

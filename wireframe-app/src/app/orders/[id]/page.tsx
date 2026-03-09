@@ -23,7 +23,7 @@ function classificationBadge(c?: string) {
     acknowledgment: { label: "Ack", color: "bg-slate-100 text-slate-500" },
     delay: { label: "Delay", color: "bg-red-50 text-red-600" },
     customs: { label: "Customs", color: "bg-orange-50 text-orange-600" },
-    payment_confirmation: { label: "Payment", color: "bg-emerald-50 text-emerald-600" },
+    payment_confirmation: { label: "Payment", color: "bg-blue-50 text-blue-900" },
     po: { label: "PO", color: "bg-purple-50 text-purple-600" },
     rfq: { label: "RFQ", color: "bg-amber-50 text-amber-600" },
     follow_up: { label: "Follow-up", color: "bg-slate-100 text-slate-500" },
@@ -95,7 +95,7 @@ export default function OrderDetailPage({
         <Header title="Order Not Found" subtitle="" />
         <div className="p-6 text-center text-slate-400">
           <p className="text-lg mb-4">Order {id} not found</p>
-          <Link href="/orders" className="text-emerald-600 hover:text-emerald-700 font-medium">
+          <Link href="/orders" className="text-blue-900 hover:text-blue-900 font-medium">
             ← Back to Orders
           </Link>
         </div>
@@ -132,7 +132,7 @@ export default function OrderDetailPage({
       from: "Dana Rivera",
       fromRole: "sc",
       fromInitials: "D",
-      fromColor: "bg-emerald-100 text-emerald-700",
+      fromColor: "bg-blue-100 text-blue-900",
       to: order.vendorContact || order.vendor,
       subject: `Re: ${order.id} - ${order.items}`,
       body: draft,
@@ -167,7 +167,7 @@ export default function OrderDetailPage({
                   {stageLabels[order.stage]}
                 </span>
                 <span className={`text-xs px-2.5 py-1 rounded-full font-medium ${
-                  order.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-600"
+                  order.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-blue-50 text-blue-900"
                 }`}>
                   {order.type === "vendor" ? "Vendor RFQ" : "Marketplace"}
                 </span>
@@ -175,7 +175,7 @@ export default function OrderDetailPage({
                   <span className="text-xs bg-red-50 text-red-600 px-2.5 py-1 rounded-full font-medium">At Risk</span>
                 )}
                 {!order.atRisk && order.stage === "shipped" && (
-                  <span className="text-xs bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full font-medium">On Track</span>
+                  <span className="text-xs bg-blue-50 text-blue-900 px-2.5 py-1 rounded-full font-medium">On Track</span>
                 )}
               </div>
               <p className="text-sm text-slate-400 mt-1">{order.vendor} · {order.items} · {order.quantity}</p>
@@ -195,16 +195,16 @@ export default function OrderDetailPage({
                 <div key={stage} className="flex items-center gap-1 flex-1">
                   <div className="flex items-center gap-1 shrink-0">
                     <div className={`w-2.5 h-2.5 rounded-full ${
-                      done ? "bg-emerald-500" : current ? "bg-blue-500 ring-4 ring-blue-100" : "bg-slate-200"
+                      done ? "bg-blue-800" : current ? "bg-blue-500 ring-4 ring-blue-100" : "bg-slate-200"
                     }`}></div>
                     <span className={`text-xs font-medium ${
-                      done ? "text-emerald-600" : current ? "text-blue-600 font-bold" : "text-slate-400"
+                      done ? "text-blue-900" : current ? "text-blue-600 font-bold" : "text-slate-400"
                     }`}>
                       {stageLabels[stage]}
                     </span>
                   </div>
                   {i < stages.length - 1 && (
-                    <div className={`h-0.5 flex-1 rounded ${done ? "bg-emerald-400" : current ? "bg-blue-300" : "bg-slate-200"}`}></div>
+                    <div className={`h-0.5 flex-1 rounded ${done ? "bg-blue-500" : current ? "bg-blue-300" : "bg-slate-200"}`}></div>
                   )}
                 </div>
               );
@@ -215,7 +215,7 @@ export default function OrderDetailPage({
           <div className="mt-4 flex items-center justify-between">
             <div className="flex gap-8 text-xs">
               <div><span className="text-slate-400">Needed by: </span><span className="text-slate-700 font-medium">{order.neededBy}</span></div>
-              <div><span className="text-slate-400">Expected: </span><span className={`font-medium ${order.atRisk ? "text-red-500" : "text-emerald-600"}`}>{order.eta}</span></div>
+              <div><span className="text-slate-400">Expected: </span><span className={`font-medium ${order.atRisk ? "text-red-500" : "text-blue-900"}`}>{order.eta}</span></div>
               <div><span className="text-slate-400">Total: </span><span className="text-slate-700 font-medium">{order.amount}</span></div>
               <div><span className="text-slate-400">Assigned to: </span><span className="text-blue-600 font-medium">{order.assignedTo}</span></div>
             </div>
@@ -229,7 +229,7 @@ export default function OrderDetailPage({
                 </button>
               )}
               {order.stage !== "quoting" && !isLastStage && (
-                <button onClick={handleAdvance} className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
+                <button onClick={handleAdvance} className="bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2">
                   Advance to {nextStageLabel}
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -249,18 +249,18 @@ export default function OrderDetailPage({
               <div className="flex items-center gap-2 mb-3">
                 <h3 className="text-sm font-semibold text-slate-800">Reply</h3>
                 <button onClick={generateDraft} disabled={isTyping}
-                  className="text-xs bg-emerald-50 text-emerald-600 px-2 py-0.5 rounded-full font-medium hover:bg-emerald-100 transition-colors disabled:opacity-50">
+                  className="text-xs bg-blue-50 text-blue-900 px-2 py-0.5 rounded-full font-medium hover:bg-blue-100 transition-colors disabled:opacity-50">
                   {isTyping ? "✨ Writing..." : "✨ AI Draft"}
                 </button>
-                {showSendConfirm && <span className="text-xs text-emerald-600 font-medium ml-auto">✓ Sent!</span>}
+                {showSendConfirm && <span className="text-xs text-blue-900 font-medium ml-auto">✓ Sent!</span>}
               </div>
               <textarea value={draft} onChange={(e) => setDraft(e.target.value)} rows={6}
                 placeholder="Type a reply or click AI Draft..."
-                className={`w-full bg-slate-50 rounded-lg p-3 border border-slate-200 text-sm text-slate-600 resize-none focus:outline-none focus:ring-2 focus:ring-emerald-500/30 ${isTyping ? "animate-pulse" : ""}`}
+                className={`w-full bg-slate-50 rounded-lg p-3 border border-slate-200 text-sm text-slate-600 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500/30 ${isTyping ? "animate-pulse" : ""}`}
               />
               <div className="flex items-center gap-2 mt-3">
                 <button onClick={handleSendEmail} disabled={!draft.trim() || isTyping}
-                  className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                  className="bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm disabled:opacity-50 disabled:cursor-not-allowed">
                   Send Email
                 </button>
                 <button onClick={generateDraft} disabled={isTyping}
@@ -289,7 +289,7 @@ export default function OrderDetailPage({
                           <span className="text-xs text-slate-400">{email.timestamp}</span>
                           {classificationBadge(email.classification)}
                           {email.fromRole === "ai" && (
-                            <span className="text-xs bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded font-medium">AI</span>
+                            <span className="text-xs bg-blue-50 text-blue-900 px-1.5 py-0.5 rounded font-medium">AI</span>
                           )}
                         </div>
                         <p className="text-xs text-slate-400 mt-0.5">To: {email.to} · {email.subject}</p>
@@ -321,7 +321,7 @@ export default function OrderDetailPage({
                         )}
 
                         {email.aiNote && (
-                          <p className="text-xs text-emerald-600 mt-2 flex items-center gap-1">
+                          <p className="text-xs text-blue-900 mt-2 flex items-center gap-1">
                             <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
                               <path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" />
                             </svg>
@@ -348,7 +348,7 @@ export default function OrderDetailPage({
                 </div>
                 <div className="flex items-center gap-2 mb-4">
                   <div className="h-2 flex-1 rounded-full bg-slate-100">
-                    <div className={`h-2 rounded-full ${order.atRisk ? "bg-red-400" : "bg-emerald-400"}`}
+                    <div className={`h-2 rounded-full ${order.atRisk ? "bg-red-400" : "bg-blue-500"}`}
                       style={{ width: `${order.tracking.progress}%` }}></div>
                   </div>
                   <span className="text-xs text-slate-500 font-medium">{order.tracking.progress}%</span>
@@ -357,8 +357,8 @@ export default function OrderDetailPage({
                   {order.tracking.events.map((ev, i) => (
                     <div key={i} className="flex items-start gap-3">
                       <div className="flex flex-col items-center">
-                        <div className={`w-3 h-3 rounded-full ${ev.active ? "bg-emerald-500 ring-4 ring-emerald-50" : "bg-emerald-400"}`}></div>
-                        {i < order.tracking!.events.length - 1 && <div className="w-0.5 h-8 bg-emerald-200"></div>}
+                        <div className={`w-3 h-3 rounded-full ${ev.active ? "bg-blue-800 ring-4 ring-blue-50" : "bg-blue-500"}`}></div>
+                        {i < order.tracking!.events.length - 1 && <div className="w-0.5 h-8 bg-blue-200"></div>}
                       </div>
                       <div className="pb-2">
                         <p className={`text-sm ${ev.active ? "text-slate-800 font-medium" : "text-slate-600"}`}>{ev.status}</p>

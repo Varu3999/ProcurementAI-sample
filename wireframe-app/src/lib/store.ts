@@ -431,7 +431,7 @@ export function createOrderFromForm(data: {
         from: data.requestedBy,
         fromRole: data.requestedByRole === "engineer" ? "engineer" : "sc",
         fromInitials: data.requestedBy.split(" ").map(w => w[0]).join(""),
-        fromColor: data.requestedByRole === "engineer" ? "bg-blue-100 text-blue-700" : "bg-emerald-100 text-emerald-700",
+        fromColor: data.requestedByRole === "engineer" ? "bg-blue-100 text-blue-700" : "bg-blue-100 text-blue-900",
         to: "Dana Rivera",
         subject: `New request: ${data.items}`,
         body: `New purchase request submitted.\n\nItem: ${data.items}\nQuantity: ${data.quantity}\nBudget: ${data.budget}\nNeeded by: ${data.neededBy}\nProject: ${data.project}${data.notes ? `\n\nNotes: ${data.notes}` : ""}`,

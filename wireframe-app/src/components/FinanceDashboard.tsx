@@ -55,7 +55,7 @@ export function FinanceDashboard() {
                 </Link>
                 <button
                   onClick={() => completeTask(task.id)}
-                  className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-md hover:bg-emerald-100 font-medium"
+                  className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-blue-50 text-blue-900 px-2 py-1 rounded-md hover:bg-blue-100 font-medium"
                 >
                   Done
                 </button>
@@ -91,7 +91,7 @@ export function FinanceDashboard() {
                 <td className="px-5 py-3 text-sm text-slate-500">{o.neededBy}</td>
                 <td className="px-5 py-3">
                   <div className="flex gap-1">
-                    <Link href={`/orders/${o.id}`} className="text-xs bg-emerald-500 text-white px-3 py-1.5 rounded-lg hover:bg-emerald-600 transition-colors">
+                    <Link href={`/orders/${o.id}`} className="text-xs bg-blue-800 text-white px-3 py-1.5 rounded-lg hover:bg-blue-900 transition-colors">
                       Review
                     </Link>
                   </div>
@@ -119,7 +119,7 @@ export function FinanceDashboard() {
               </div>
               <div className="text-right">
                 <p className="text-sm font-medium text-slate-800">{o.amount}</p>
-                <p className="text-xs text-emerald-500">Paid</p>
+                <p className="text-xs text-blue-800">Paid</p>
               </div>
             </Link>
           ))}

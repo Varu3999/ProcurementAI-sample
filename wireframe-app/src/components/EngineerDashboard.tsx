@@ -28,7 +28,7 @@ export function EngineerDashboard() {
         </div>
         <div className="bg-white rounded-xl p-5 border border-slate-200 shadow-sm">
           <p className="text-xs text-slate-400 uppercase tracking-wide font-medium">Arriving Soon</p>
-          <p className="text-3xl font-bold text-emerald-600 mt-1">{shippedOrders.length}</p>
+          <p className="text-3xl font-bold text-blue-900 mt-1">{shippedOrders.length}</p>
         </div>
       </div>
 
@@ -44,7 +44,7 @@ export function EngineerDashboard() {
           <div className="divide-y divide-slate-50">
             {tasks.map((task) => (
               <div key={task.id} className="px-5 py-3 flex items-center gap-4 hover:bg-slate-50 group">
-                <div className={`w-2 h-2 rounded-full ${task.priority === "normal" ? "bg-emerald-400" : "bg-amber-400"}`}></div>
+                <div className={`w-2 h-2 rounded-full ${task.priority === "normal" ? "bg-blue-500" : "bg-amber-400"}`}></div>
                 <Link href={`/orders/${task.orderId}`} className="flex-1">
                   <p className="text-sm text-slate-800 font-medium">{task.title}</p>
                   <p className="text-xs text-slate-400">{task.subtitle}</p>
@@ -53,7 +53,7 @@ export function EngineerDashboard() {
                   <p className="text-xs text-amber-500">{task.createdAt}</p>
                   <button
                     onClick={() => completeTask(task.id)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-md hover:bg-emerald-100 font-medium"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-blue-50 text-blue-900 px-2 py-1 rounded-md hover:bg-blue-100 font-medium"
                   >
                     Done
                   </button>
@@ -91,14 +91,14 @@ export function EngineerDashboard() {
                     {stageLabels[o.stage]}
                   </span>
                 </td>
-                <td className="px-5 py-3 text-sm text-emerald-500">{o.eta}</td>
+                <td className="px-5 py-3 text-sm text-blue-800">{o.eta}</td>
                 <td className="px-5 py-3">
                   {o.atRisk ? (
                     <span className="text-xs text-red-500 font-medium">At risk</span>
                   ) : o.stage === "delivered" ? (
-                    <span className="text-xs text-emerald-600">Delivered</span>
+                    <span className="text-xs text-blue-900">Delivered</span>
                   ) : (
-                    <span className="text-xs text-emerald-500">On track</span>
+                    <span className="text-xs text-blue-800">On track</span>
                   )}
                 </td>
               </tr>

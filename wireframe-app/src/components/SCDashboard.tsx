@@ -39,7 +39,7 @@ export function SCDashboard() {
           sub={`${overdueTasks.length} overdue`}
           valueColor={tasks.length > 0 ? "text-red-500" : "text-slate-900"}
         />
-        <StatCard label="In Transit" value={String(shippedOrders.length)} sub={`${atRiskOrders.filter(o => o.stage === "shipped").length} at risk`} valueColor="text-emerald-600" />
+        <StatCard label="In Transit" value={String(shippedOrders.length)} sub={`${atRiskOrders.filter(o => o.stage === "shipped").length} at risk`} valueColor="text-blue-900" />
         <StatCard label="Active Orders" value={String(activeOrders.length)} sub={`${orders.length} total`} />
         <StatCard label="Total Spend" value={formatMoney(totalSpend)} sub={`${formatMoney(pendingSpend)} pending`} />
       </div>
@@ -70,7 +70,7 @@ export function SCDashboard() {
                   </div>
                   <button
                     onClick={() => completeTask(task.id)}
-                    className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-emerald-50 text-emerald-600 px-2 py-1 rounded-md hover:bg-emerald-100 font-medium"
+                    className="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-blue-50 text-blue-900 px-2 py-1 rounded-md hover:bg-blue-100 font-medium"
                   >
                     Done
                   </button>
@@ -124,7 +124,7 @@ export function SCDashboard() {
             {shippedOrders.map((o) => (
               <Link key={o.id} href={`/orders/${o.id}`} className="px-5 py-2.5 flex items-center gap-3 hover:bg-slate-50 block">
                 <div className={`w-2 h-2 rounded-full ${
-                  o.tracking?.health === "good" ? "bg-emerald-400" :
+                  o.tracking?.health === "good" ? "bg-blue-500" :
                   o.tracking?.health === "warning" ? "bg-amber-400" :
                   o.tracking?.health === "danger" ? "bg-red-400" :
                   "bg-slate-300"
@@ -135,7 +135,7 @@ export function SCDashboard() {
                 </div>
                 <p className={`text-xs font-medium shrink-0 ${
                   o.tracking?.health === "danger" ? "text-red-500" :
-                  o.eta === "Today" ? "text-emerald-600" : "text-emerald-500"
+                  o.eta === "Today" ? "text-blue-900" : "text-blue-800"
                 }`}>{o.eta}</p>
               </Link>
             ))}
@@ -147,7 +147,7 @@ export function SCDashboard() {
       <div className="bg-white rounded-xl border border-slate-200 shadow-sm">
         <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 className="text-sm font-semibold text-slate-800">Recent Orders</h2>
-          <Link href="/orders" className="text-xs text-emerald-600 hover:text-emerald-700 font-medium">
+          <Link href="/orders" className="text-xs text-blue-900 hover:text-blue-900 font-medium">
             View all →
           </Link>
         </div>
@@ -169,7 +169,7 @@ export function SCDashboard() {
                 <tr key={o.id} className="hover:bg-slate-50/50 cursor-pointer" onClick={() => window.location.href = `/orders/${o.id}`}>
                   <td className="px-5 py-3"><span className="text-sm font-medium text-slate-800">{o.id}</span></td>
                   <td className="px-5 py-3">
-                    <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${o.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-emerald-50 text-emerald-600"}`}>
+                    <span className={`text-xs px-1.5 py-0.5 rounded font-medium ${o.type === "vendor" ? "bg-slate-100 text-slate-500" : "bg-blue-50 text-blue-900"}`}>
                       {o.type === "vendor" ? "Vendor" : "Market"}
                     </span>
                   </td>
@@ -186,7 +186,7 @@ export function SCDashboard() {
                     </span>
                   </td>
                   <td className="px-5 py-3">
-                    <span className={`text-sm ${o.atRisk ? "text-red-500" : o.eta === "Today" ? "text-emerald-600 font-medium" : "text-emerald-500"}`}>
+                    <span className={`text-sm ${o.atRisk ? "text-red-500" : o.eta === "Today" ? "text-blue-900 font-medium" : "text-blue-800"}`}>
                       {o.eta}
                     </span>
                   </td>

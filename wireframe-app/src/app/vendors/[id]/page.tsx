@@ -47,7 +47,7 @@ function StarRating({ rating }: { rating: number }) {
 function StatusBadge({ status }: { status: string }) {
   const colors =
     status === "active"
-      ? "bg-emerald-50 text-emerald-600"
+      ? "bg-blue-50 text-blue-900"
       : status === "new"
         ? "bg-blue-50 text-blue-600"
         : "bg-slate-100 text-slate-500";
@@ -91,7 +91,7 @@ export default function VendorDetailPage({
           <p className="text-lg mb-4">Vendor not found</p>
           <Link
             href="/vendors"
-            className="text-emerald-600 hover:text-emerald-700 font-medium"
+            className="text-blue-900 hover:text-blue-900 font-medium"
           >
             &larr; Back to Vendors
           </Link>
@@ -135,7 +135,7 @@ export default function VendorDetailPage({
         <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5 mb-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             {/* Vendor avatar */}
-            <div className="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-bold shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-blue-100 text-blue-900 flex items-center justify-center text-lg font-bold shrink-0">
               {vendor.name.charAt(0)}
             </div>
             <div>
@@ -166,7 +166,7 @@ export default function VendorDetailPage({
               href={vendor.website}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm text-emerald-600 hover:text-emerald-700 font-medium flex items-center gap-1 transition-colors"
+              className="text-sm text-blue-900 hover:text-blue-900 font-medium flex items-center gap-1 transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -184,7 +184,7 @@ export default function VendorDetailPage({
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900">Company Information</h3>
-                <button className="text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 p-1.5 rounded-lg transition-colors" title="Edit company information">
+                <button className="text-slate-400 hover:text-blue-900 hover:bg-blue-50 p-1.5 rounded-lg transition-colors" title="Edit company information">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
@@ -210,7 +210,7 @@ export default function VendorDetailPage({
                       href={vendor.website}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-sm text-emerald-600 font-medium hover:text-emerald-700 transition-colors"
+                      className="text-sm text-blue-900 font-medium hover:text-blue-900 transition-colors"
                     >
                       {vendor.website}
                     </a>
@@ -245,7 +245,7 @@ export default function VendorDetailPage({
             <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="text-lg font-bold text-slate-900">Contacts</h3>
-                <button className="text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 p-1.5 rounded-lg transition-colors" title="Edit contacts">
+                <button className="text-slate-400 hover:text-blue-900 hover:bg-blue-50 p-1.5 rounded-lg transition-colors" title="Edit contacts">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
                   </svg>
@@ -258,7 +258,7 @@ export default function VendorDetailPage({
                       key={i}
                       className="flex items-center gap-4 p-3 rounded-lg bg-slate-50 border border-slate-100"
                     >
-                      <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm font-medium shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-sm font-medium shrink-0">
                         {c.name
                           .split(" ")
                           .map((w) => w[0])
@@ -305,7 +305,7 @@ export default function VendorDetailPage({
                         updateVendor(vendor.id, { notes: notesValue });
                         setEditingNotes(false);
                       }}
-                      className="text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 p-1.5 rounded-lg transition-colors text-xs font-medium"
+                      className="text-blue-900 hover:text-blue-900 hover:bg-blue-50 p-1.5 rounded-lg transition-colors text-xs font-medium"
                       title="Save notes"
                     >
                       Save
@@ -317,7 +317,7 @@ export default function VendorDetailPage({
                       setNotesValue(vendor.notes || "");
                       setEditingNotes(true);
                     }}
-                    className="text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 p-1.5 rounded-lg transition-colors"
+                    className="text-slate-400 hover:text-blue-900 hover:bg-blue-50 p-1.5 rounded-lg transition-colors"
                     title="Edit notes"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -332,7 +332,7 @@ export default function VendorDetailPage({
                   onChange={(e) => setNotesValue(e.target.value)}
                   rows={4}
                   autoFocus
-                  className="w-full text-sm text-slate-900 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 transition-colors resize-y leading-relaxed"
+                  className="w-full text-sm text-slate-900 border border-slate-200 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-colors resize-y leading-relaxed"
                   placeholder="Add notes about this vendor..."
                 />
               ) : (
@@ -477,7 +477,7 @@ export default function VendorDetailPage({
         {/* ── Save & Sync Button ──────────────────────────────────────── */}
         <div className="mt-6 flex justify-end items-center gap-3">
           {saveSuccess && (
-            <span className="text-sm text-emerald-600 font-medium flex items-center gap-1">
+            <span className="text-sm text-blue-900 font-medium flex items-center gap-1">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
@@ -487,7 +487,7 @@ export default function VendorDetailPage({
           <button
             onClick={handleSave}
             disabled={isSaving}
-            className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-70 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
+            className="bg-blue-800 hover:bg-blue-900 disabled:opacity-70 disabled:cursor-not-allowed text-white px-6 py-3 rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center gap-2"
           >
             {isSaving ? (
               <>

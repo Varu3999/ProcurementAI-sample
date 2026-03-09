@@ -93,7 +93,7 @@ export function FinalizeQuoteModal({ order, onConfirm, onCancel }: FinalizeQuote
       from: "Dana Rivera (You)",
       fromRole: "sc",
       fromInitials: "D",
-      fromColor: "bg-emerald-100 text-emerald-700",
+      fromColor: "bg-blue-100 text-blue-900",
       to: emailTo,
       subject: emailSubject,
       body: emailBodyText,
@@ -255,7 +255,7 @@ export function FinalizeQuoteModal({ order, onConfirm, onCancel }: FinalizeQuote
                 {/* Right: Email Draft */}
                 <div>
                   <h3 className="text-sm font-semibold text-slate-800 mb-3 flex items-center gap-2">
-                    <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4 text-blue-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                     Email to Vendor
@@ -308,11 +308,11 @@ export function FinalizeQuoteModal({ order, onConfirm, onCancel }: FinalizeQuote
                   </div>
 
                   {/* AI note */}
-                  <div className="mt-3 flex items-start gap-2 px-3 py-2 bg-emerald-50 rounded-lg">
-                    <svg className="w-4 h-4 text-emerald-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="mt-3 flex items-start gap-2 px-3 py-2 bg-blue-50 rounded-lg">
+                    <svg className="w-4 h-4 text-blue-800 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                     </svg>
-                    <p className="text-xs text-emerald-700">
+                    <p className="text-xs text-blue-900">
                       AI generated this PO from the accepted quote. You can edit any field before sending.
                     </p>
                   </div>
@@ -342,8 +342,8 @@ export function FinalizeQuoteModal({ order, onConfirm, onCancel }: FinalizeQuote
         ) : (
           /* Confirmed state */
           <div className="flex-1 flex flex-col items-center justify-center py-16 px-6">
-            <div className="w-16 h-16 rounded-full bg-emerald-100 flex items-center justify-center mb-4">
-              <svg className="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+              <svg className="w-8 h-8 text-blue-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
               </svg>
             </div>
@@ -356,7 +356,7 @@ export function FinalizeQuoteModal({ order, onConfirm, onCancel }: FinalizeQuote
             </p>
             <button
               onClick={onCancel}
-              className="bg-emerald-500 hover:bg-emerald-600 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors"
+              className="bg-blue-800 hover:bg-blue-900 text-white px-6 py-2 rounded-lg text-sm font-medium transition-colors"
             >
               Done
             </button>

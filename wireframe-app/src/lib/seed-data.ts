@@ -123,7 +123,7 @@ function fastenalEmails(): EmailMessage[] {
       timestamp: "Jan 20, 2:00 PM", timestampMs: 1705776000000, classification: "general",
     },
     {
-      id: eid(), orderId: "PO-2024-1847", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+      id: eid(), orderId: "PO-2024-1847", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
       to: "Tom Bradley (Fastenal)", subject: "RFQ - M8 x 25mm Hex Bolts, SS A2-70, 5000 pcs",
       body: "Hi Tom,\n\nHope you're doing well. We'd like to get a quote for the following:\n\n- Product: M8 x 25mm Hex Head Bolts, DIN 933\n- Material: Stainless Steel A2-70\n- Quantity: 5,000 pieces\n- Delivery: Need by March 10, 2026\n- Ship to: Apex Manufacturing, 4500 Industrial Blvd, Columbus OH 43228\n\nCould you send over pricing and lead time?\n\nBest,\nDana Rivera\nSupply Chain, Apex Manufacturing",
       timestamp: "Jan 21, 9:15 AM", timestampMs: 1705845300000, classification: "rfq",
@@ -138,7 +138,7 @@ function fastenalEmails(): EmailMessage[] {
       aiNote: "AI parsed: Price $900, Lead time 5 days, Terms Net 30",
     },
     {
-      id: eid(), orderId: "PO-2024-1847", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+      id: eid(), orderId: "PO-2024-1847", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
       to: "Tom Bradley (Fastenal)", subject: "PO-2024-1847 - M8 Hex Bolts 5000 pcs",
       body: "Hi Tom,\n\nQuote approved. Please find the attached purchase order PO-2024-1847.\n\nPlease confirm receipt and expected ship date.\n\nThank you,\nDana",
       timestamp: "Jan 25, 10:30 AM", timestampMs: 1706202600000, classification: "po",
@@ -184,7 +184,7 @@ function parkerEmails(): EmailMessage[] {
       timestamp: "Feb 1, 10:00 AM", timestampMs: 1706810400000, classification: "general",
     },
     {
-      id: eid(), orderId: "PO-2024-1852", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+      id: eid(), orderId: "PO-2024-1852", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
       to: "Rachel Adams (Parker)", subject: "RFQ - Hydraulic Cylinder Seal Kits x10",
       body: "Hi Rachel,\n\nWe'd like a quote for:\n\n- Parker Seal Kit RK2AHL0201\n- Quantity: 10 kits\n- Delivery needed by March 15, 2026\n\nThanks,\nDana Rivera\nApex Manufacturing",
       timestamp: "Feb 1, 2:30 PM", timestampMs: 1706826600000, classification: "rfq",
@@ -198,7 +198,7 @@ function parkerEmails(): EmailMessage[] {
       aiNote: "AI parsed: $1,850, 3 weeks lead. Partial stock - 6 immediate, 4 backorder",
     },
     {
-      id: eid(), orderId: "PO-2024-1852", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+      id: eid(), orderId: "PO-2024-1852", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
       to: "Rachel Adams (Parker)", subject: "PO-2024-1852 - Seal Kits",
       body: "Hi Rachel,\n\nApproved. PO attached. Please ship the 6 in stock ASAP and the rest when available.\n\nThank you,\nDana",
       timestamp: "Feb 4, 11:00 AM", timestampMs: 1707066000000, classification: "po",
@@ -223,7 +223,7 @@ function misumiEmails(): EmailMessage[] {
       timestamp: "Feb 5, 8:00 AM", timestampMs: 1707141600000, classification: "general",
     },
     {
-      id: eid(), orderId: "PO-2024-1861", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+      id: eid(), orderId: "PO-2024-1861", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
       to: "Kevin Tanaka (Misumi)", subject: "RFQ - Linear Guide Rail + Block, 500mm",
       body: "Hi Kevin,\n\nWe need quotes on the following for a CNC retrofit:\n\n1. Linear guide rail, 500mm length, 20mm width\n2. Matching guide block\n\nThis is somewhat urgent - needed by Feb 28. Can you confirm availability?\n\nThanks,\nDana Rivera\nApex Manufacturing",
       timestamp: "Feb 5, 10:00 AM", timestampMs: 1707148800000, classification: "rfq",
@@ -500,7 +500,7 @@ export const seedOrders: Order[] = [
     requestedBy: "Maria Lopez", requestedByRole: "engineer", project: "Production Line A",
     emails: [
       {
-        id: eid(), orderId: "PO-2024-1865", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-emerald-100 text-emerald-700",
+        id: eid(), orderId: "PO-2024-1865", from: "Dana Rivera (You)", fromRole: "sc", fromInitials: "DR", fromColor: "bg-blue-100 text-blue-900",
         to: "Steve Kowalski (Allied Machine)", subject: "PO-2024-1865 - Carbide End Mills",
         body: "Hi Steve,\n\nPlease find the attached PO for 20 carbide end mills per our agreed quote.\n\nCould you confirm receipt and expected ship date?\n\nThanks,\nDana",
         timestamp: "Feb 6, 11:00 AM", timestampMs: 1707238800000, classification: "po",

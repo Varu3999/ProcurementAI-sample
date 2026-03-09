@@ -13,7 +13,7 @@ function fmtCurrency(n: number): string {
 }
 
 const BAR_COLORS = [
-  "bg-emerald-500",
+  "bg-blue-800",
   "bg-blue-500",
   "bg-amber-500",
   "bg-purple-500",
@@ -24,7 +24,7 @@ const BAR_COLORS = [
 ];
 
 const PIE_COLORS = [
-  "#10b981",
+  "#1e3a8a",
   "#3b82f6",
   "#f59e0b",
   "#8b5cf6",
@@ -161,7 +161,7 @@ export default function AnalyticsPage() {
             label="Active Orders"
             value={String(stats.activeOrders.length)}
             sub={`${stats.deliveredOrders.length} delivered`}
-            color="text-emerald-600"
+            color="text-blue-900"
           />
           <KpiCard
             label="At Risk"
@@ -173,7 +173,7 @@ export default function AnalyticsPage() {
             label="On-Time Delivery"
             value={`${stats.onTimeRate}%`}
             sub={`Avg order ${fmtCurrency(stats.avgOrderValue)}`}
-            color="text-emerald-600"
+            color="text-blue-900"
           />
         </div>
 
@@ -235,7 +235,7 @@ export default function AnalyticsPage() {
                         cy="18"
                         r="15.9155"
                         fill="none"
-                        stroke="#10b981"
+                        stroke="#1e3a8a"
                         strokeWidth="3"
                         strokeDasharray={`${(stats.vendorSpendTotal / typeSpendTotal) * 100} ${100 - (stats.vendorSpendTotal / typeSpendTotal) * 100}`}
                         strokeDashoffset="0"
@@ -263,7 +263,7 @@ export default function AnalyticsPage() {
               <div className="space-y-2 w-full">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+                    <div className="w-3 h-3 rounded-full bg-blue-800"></div>
                     <span className="text-xs text-slate-600">Vendor PO</span>
                   </div>
                   <span className="text-xs font-medium text-slate-800">
@@ -363,7 +363,7 @@ export default function AnalyticsPage() {
                   </div>
                   <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${PIE_COLORS[i % PIE_COLORS.length] === "#10b981" ? "bg-emerald-500" : PIE_COLORS[i % PIE_COLORS.length] === "#3b82f6" ? "bg-blue-500" : PIE_COLORS[i % PIE_COLORS.length] === "#f59e0b" ? "bg-amber-500" : PIE_COLORS[i % PIE_COLORS.length] === "#8b5cf6" ? "bg-purple-500" : "bg-cyan-500"}`}
+                      className={`h-full rounded-full transition-all ${PIE_COLORS[i % PIE_COLORS.length] === "#1e3a8a" ? "bg-blue-800" : PIE_COLORS[i % PIE_COLORS.length] === "#3b82f6" ? "bg-blue-500" : PIE_COLORS[i % PIE_COLORS.length] === "#f59e0b" ? "bg-amber-500" : PIE_COLORS[i % PIE_COLORS.length] === "#8b5cf6" ? "bg-purple-500" : "bg-cyan-500"}`}
                       style={{
                         width: `${(amount / maxProjectSpend) * 100}%`,
                       }}
@@ -439,9 +439,9 @@ export default function AnalyticsPage() {
         </div>
 
         {/* ── Row 5: AI Insights ───────────────────────────────────── */}
-        <div className="bg-gradient-to-r from-emerald-50 to-blue-50 rounded-xl border border-emerald-200/50 p-5">
+        <div className="bg-gradient-to-r from-blue-50 to-blue-50 rounded-xl border border-blue-200/50 p-5">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center flex-shrink-0 mt-0.5">
+            <div className="w-8 h-8 rounded-lg bg-blue-800 flex items-center justify-center flex-shrink-0 mt-0.5">
               <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>

@@ -83,7 +83,7 @@ export default function TemplatesPage() {
                 onClick={() => setActiveTab(tab)}
                 className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
                   tab === activeTab
-                    ? "bg-emerald-500 text-white"
+                    ? "bg-blue-800 text-white"
                     : "text-slate-500 hover:bg-slate-100"
                 }`}
               >
@@ -93,7 +93,7 @@ export default function TemplatesPage() {
           </div>
           <button
             onClick={() => setShowForm(true)}
-            className="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+            className="bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
             + New Template
           </button>
@@ -101,7 +101,7 @@ export default function TemplatesPage() {
 
         {/* New Template Form */}
         {showForm && (
-          <div className="bg-white rounded-xl border border-emerald-200 shadow-sm p-5 mb-6">
+          <div className="bg-white rounded-xl border border-blue-200 shadow-sm p-5 mb-6">
             <h3 className="font-semibold text-slate-900 mb-4">New Email Template</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <div>
@@ -111,7 +111,7 @@ export default function TemplatesPage() {
                   value={formName}
                   onChange={(e) => setFormName(e.target.value)}
                   placeholder="e.g. Expedite Request"
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 />
               </div>
               <div>
@@ -119,7 +119,7 @@ export default function TemplatesPage() {
                 <select
                   value={formType}
                   onChange={(e) => setFormType(e.target.value)}
-                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
                 >
                   {typeOptions.map((o) => (
                     <option key={o.value} value={o.value}>{o.label}</option>
@@ -134,7 +134,7 @@ export default function TemplatesPage() {
                 value={formSubject}
                 onChange={(e) => setFormSubject(e.target.value)}
                 placeholder="e.g. Expedite request - {po_number}"
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
             </div>
             <div className="mb-4">
@@ -144,7 +144,7 @@ export default function TemplatesPage() {
                 onChange={(e) => setFormBody(e.target.value)}
                 placeholder="Hi {vendor_contact},\n\n..."
                 rows={6}
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400 font-mono"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 font-mono"
               />
             </div>
             <div className="mb-4">
@@ -154,7 +154,7 @@ export default function TemplatesPage() {
                 value={formVars}
                 onChange={(e) => setFormVars(e.target.value)}
                 placeholder="e.g. vendor_contact, po_number, user_name"
-                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-400"
+                className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"
               />
             </div>
             <div className="flex gap-2 justify-end">
@@ -167,7 +167,7 @@ export default function TemplatesPage() {
               <button
                 onClick={handleSubmit}
                 disabled={!formName || !formSubject || !formBody}
-                className="bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
+                className="bg-blue-800 hover:bg-blue-900 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
               >
                 Add Template
               </button>
@@ -179,7 +179,7 @@ export default function TemplatesPage() {
           {filtered.map((t) => (
             <div
               key={t.id}
-              className="bg-white rounded-xl border border-slate-200 p-5 hover:border-emerald-200 hover:shadow-sm transition-all cursor-pointer"
+              className="bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-200 hover:shadow-sm transition-all cursor-pointer"
             >
               <div className="flex items-start justify-between mb-2">
                 <h3 className="font-medium text-slate-900">{t.name}</h3>
@@ -192,7 +192,7 @@ export default function TemplatesPage() {
                 {t.variables.map((v) => (
                   <span
                     key={v}
-                    className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-50 text-emerald-600"
+                    className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-blue-50 text-blue-900"
                   >
                     {`{${v}}`}
                   </span>
@@ -201,7 +201,7 @@ export default function TemplatesPage() {
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400">{t.variables.length} variables</span>
                 <div className="flex gap-2">
-                  <button className="text-xs text-emerald-600 hover:text-emerald-700 font-medium">
+                  <button className="text-xs text-blue-900 hover:text-blue-900 font-medium">
                     Edit
                   </button>
                   <button

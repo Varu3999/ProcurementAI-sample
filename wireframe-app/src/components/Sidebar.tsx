@@ -51,7 +51,7 @@ export function Sidebar() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="w-8 h-8 rounded-lg bg-emerald-500 flex items-center justify-center text-white font-bold text-sm shrink-0 hover:bg-emerald-600 transition-colors"
+            className="w-8 h-8 rounded-lg bg-blue-800 flex items-center justify-center text-white font-bold text-sm shrink-0 hover:bg-blue-900 transition-colors"
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             V
@@ -84,9 +84,9 @@ export function Sidebar() {
                 collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5"
               } ${
                 isNewRequest
-                  ? "bg-emerald-500 text-white hover:bg-emerald-600 mt-2"
+                  ? "bg-blue-800 text-white hover:bg-blue-900 mt-2"
                   : active
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-blue-50 text-blue-900"
                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-700"
               }`}
             >
@@ -98,7 +98,7 @@ export function Sidebar() {
                   {label}
                   {badge && (
                     <span className={`ml-auto text-xs px-2 py-0.5 rounded-full ${
-                      active ? "bg-emerald-100 text-emerald-600" : "bg-slate-100 text-slate-500"
+                      active ? "bg-blue-100 text-blue-900" : "bg-slate-100 text-slate-500"
                     }`}>
                       {badge}
                     </span>
@@ -117,7 +117,7 @@ export function Sidebar() {
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as Role)}
-            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+            className="w-full bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/30"
           >
             <option value="sc">SC / Procurement (Dana)</option>
             <option value="engineer">Engineer (James)</option>
@@ -147,7 +147,7 @@ export function Sidebar() {
       {/* User */}
       <div className={`border-t border-slate-100 ${collapsed ? "p-2 flex justify-center" : "p-4"}`}>
         <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3"}`}>
-          <div className="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white text-sm font-medium shrink-0 relative">
+          <div className="w-8 h-8 rounded-full bg-blue-800 flex items-center justify-center text-white text-sm font-medium shrink-0 relative">
             {user.initials}
             {collapsed && unreadCount > 0 && (
               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-red-500 text-white text-[10px] flex items-center justify-center font-medium">
